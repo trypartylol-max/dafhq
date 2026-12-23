@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07070f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>DAF HQ · David Apps Factory</title>
+<meta name="description" content="David builds his own apps with AI: a habit tracker, a camera-based technique coach, a self-hosted home server and more. Projects and the tools behind them.">
+<meta property="og:title" content="DAF HQ · David Apps Factory">
+<meta property="og:description" content="Apps I build with AI, and the tools I learned in 2026.">
+<meta property="og:image" content="https://dafhq.com/img/og.png">
+<meta property="og:url" content="https://dafhq.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070f'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%2322e36a' text-anchor='middle'%3EDAF%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+  :root{color-scheme:dark;--bg:#07070f;--card:#0e0e1a;--card2:#12121f;--line:#1d1d30;--text:#d6d6e2;--muted:#8d8da6;--accent:#22e36a}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Hebrew",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  .glow{position:fixed;inset:-30vh -20vw auto auto;width:70vw;height:70vh;background:radial-gradient(closest-side,rgba(0,213,63,.13),transparent);pointer-events:none;z-index:0}
+  [dir=rtl] .glow{inset:-30vh auto auto -20vw}
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 22px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:12px}
+  .brand{font-weight:800;letter-spacing:.14em;color:#fff}
+  .brand span{color:var(--accent)}
+  .navr{display:flex;align-items:center;gap:16px;font-size:14px}
+  .navr a{color:var(--muted)} .navr a:hover{color:#fff}
+  .lang{display:flex;gap:4px}
+  .lang button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 9px;font:inherit;font-size:13px;cursor:pointer}
+  .lang button.on{color:#fff;border-color:var(--accent)}
+  header{padding:46px 0 10px}
+  .kicker{color:var(--accent);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.06;margin:0 0 16px;color:#fff;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{max-width:640px;color:var(--muted);font-size:18px;margin:0 0 22px}
+  .ctas{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:15px}
+  .btn.pri{background:var(--accent);color:#07070f}
+  .btn.sec{border:1px solid var(--line);color:#fff}
+  .pill{display:inline-block;margin-top:18px;padding:5px 12px;border-radius:99px;border:1px solid rgba(34,227,106,.35);color:var(--accent);font-size:13px}
+  h2{color:#fff;font-size:24px;margin:70px 0 6px}
+  .sub{color:var(--muted);margin:0 0 22px;max-width:640px}
+  /* projects */
+  .proj{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;gap:18px}
+  .p.big{grid-column:span 1}
+  .p .shot{flex:0 0 132px;border-radius:14px;overflow:hidden;border:1px solid var(--line);align-self:flex-start}
+  .p .shot img{display:block;width:132px;height:auto}
+  .p .ico{flex:0 0 56px;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+  .p .ico img{width:56px;height:56px}
+  .p h3{margin:0 0 4px;color:#fff;font-size:18px}
+  .p .what{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+  .p ul{margin:0 0 12px;padding-inline-start:18px;font-size:14.5px}
+  .p li{margin:3px 0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .tag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--card2);border:1px solid var(--line);color:var(--text)}
+  .st{font-size:12.5px;color:var(--muted)}
+  .st b{color:var(--accent);font-weight:600}
+  /* toolkit */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card h3{margin:0 0 4px;color:#fff;font-size:16px;display:flex;align-items:center;gap:8px}
+  .card .why{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+  .card dl{margin:0}
+  .card dt{color:#fff;font-weight:600;font-size:14.5px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .card dt:first-child{margin-top:0;padding-top:0;border-top:0}
+  .card dd{margin:2px 0 0;font-size:14px;color:var(--text)}
+  /* contact */
+  .contact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .contact p{margin:0;max-width:560px}
+  footer{margin:54px 0 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media (max-width:760px){
+    .proj{grid-template-columns:1fr}
+    .p{flex-direction:column}
+    .p .shot{flex:none;align-self:stretch;max-height:300px}
+    .p .shot img{width:100%}
+    .navr .links{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+var T={
+en:{dir:"ltr",
+ nav:["Projects","Toolkit","Contact"],
+ kicker:"Tel Aviv · Builder",
+ h1:"I build my own apps <em>with AI.</em>",
+ lead:"I'm David. In 2026 I went from zero to shipping real apps: a habit tracker on the web and Android, a camera-based technique coach, a self-hosted home server and a network security tool. I design them, direct AI agents to build them, and run them every day.",
+ cta1:"See projects",cta2:"GitHub",
+ open:"Open to junior AI / automation roles",
+ projT:"Projects",projS:"Things I built and actually use. Each one taught me a piece of the stack.",
+ toolT:"Toolkit · 2026",toolS:"The tools I learned this year, grouped by what they solve, and what I used each one for.",
+ conT:"Let's talk",conP:"If you're hiring for AI, automation or solutions roles, or just want to see how something here was built, reach me through GitHub.",
+ upd:"Last updated: December 2026",
+ status:{live:"Live",priv:"Private · personal use",dev:"In progress"}
+},
+es:{dir:"ltr",
+ nav:["Proyectos","Herramientas","Contacto"],
+ kicker:"Tel Aviv · Builder",
+ h1:"Construyo mis propias apps <em>con IA.</em>",
+ lead:"Soy David. En 2026 pasé de cero a tener apps funcionando de verdad: un tracker de hábitos en web y Android, un coach de técnica con la cámara, un servidor propio en casa y una herramienta de seguridad de red. Las diseño, dirijo a agentes de IA para construirlas y las uso todos los días.",
+ cta1:"Ver proyectos",cta2:"GitHub",
+ open:"Busco roles junior de IA / automatización",
+ projT:"Proyectos",projS:"Cosas que construí y que uso de verdad. Cada una me enseñó una parte del stack.",
+ toolT:"Herramientas · 2026",toolS:"Lo que aprendí este año, agrupado por el problema que resuelve y para qué usé cada cosa.",
+ conT:"Hablemos",conP:"Si buscas a alguien para IA, automatización o soluciones, o quieres ver cómo construí algo de acá, escríbeme por GitHub.",
+ upd:"Actualizado: diciembre 2026",
+ status:{live:"Publicada",priv:"Privada · uso personal",dev:"En desarrollo"}
+},
+he:{dir:"rtl",
+ nav:["פרויקטים","כלים","יצירת קשר"],
+ kicker:"תל אביב · בונה אפליקציות",
+ h1:"אני בונה אפליקציות משלי <em>עם AI.</em>",
+ lead:"אני דויד. ב־2026 עברתי מאפס לאפליקציות שעובדות באמת: אפליקציית הרגלים לווב ולאנדרואיד, מאמן טכניקה מבוסס מצלמה, שרת ביתי משלי וכלי לאבטחת רשת. אני מתכנן אותן, מכוון סוכני AI לבנות אותן ומשתמש בהן כל יום.",
+ cta1:"לפרויקטים",cta2:"GitHub",
+ open:"מחפש תפקיד ג׳וניור ב־AI / אוטומציה",
+ projT:"פרויקטים",projS:"דברים שבניתי ושאני באמת משתמש בהם. כל אחד לימד אותי חלק אחר מה־stack.",
+ toolT:"ארגז כלים · 2026",toolS:"הכלים שלמדתי השנה, לפי הבעיה שהם פותרים, ולמה השתמשתי בכל אחד.",
+ conT:"בואו נדבר",conP:"אם אתם מגייסים לתפקידי AI, אוטומציה או פתרונות, או רוצים לראות איך בניתי משהו כאן, אפשר לפנות אליי דרך GitHub.",
+ upd:"עודכן: דצמבר 2026",
+ status:{live:"באוויר",priv:"פרטי · לשימוש אישי",dev:"בפיתוח"}
+}};
+
+var P=[
+{shot:"img/shaah.jpg",name:"SHAAH",url:"https://shaah.dafhq.com",st:"live",
+ tags:["PWA","Supabase","Google OAuth","RLS","Android"],
+ en:{w:"Habit tracker that grades every day from F to S+.",b:["Weighted scoring in 3 levels (core, habits, bonus) with history by week, month and year","Real-time sync between iPhone, Android and desktop, with per-user data protection","Routine runner with timers; closed testing on Google Play"]},
+ es:{w:"Tracker de hábitos que le pone nota a cada día, de F a S+.",b:["Puntaje ponderado en 3 niveles (core, hábitos, bonus) con historial por semana, mes y año","Sync en tiempo real entre iPhone, Android y escritorio, con los datos protegidos por usuario","Rutinas con temporizador; en prueba cerrada en Google Play"]},
+ he:{w:"אפליקציית הרגלים שנותנת ציון לכל יום, מ־F עד S+.",b:["ניקוד משוקלל ב־3 רמות (ליבה, הרגלים, בונוס) עם היסטוריה שבועית, חודשית ושנתית","סנכרון בזמן אמת בין אייפון, אנדרואיד ומחשב, עם הגנה על הנתונים של כל משתמש","הרצת שגרות עם טיימר; בבדיקה סגורה ב־Google Play"]}},
+{shot:"img/coach.jpg",name:"Coach",url:"https://trypartylol-max.github.io/coach/",st:"live",
+ tags:["MediaPipe Pose","Computer vision","Voice","Offline PWA"],
+ en:{w:"Live technique coach: the phone watches you and corrects you by voice.",b:["Detects body joints from the camera in real time, on the device","Spoken corrections while you train (first drill: handstand)","Works offline; nothing leaves the phone"]},
+ es:{w:"Coach de técnica en vivo: el celular te mira y te corrige por voz.",b:["Detecta las articulaciones con la cámara en tiempo real, en el propio dispositivo","Correcciones habladas mientras entrenas (primer ejercicio: parada de manos)","Funciona sin internet; nada sale del teléfono"]},
+ he:{w:"מאמן טכניקה חי: הטלפון צופה בך ומתקן אותך בקול.",b:["מזהה מפרקי גוף מהמצלמה בזמן אמת, על המכשיר עצמו","תיקונים קוליים תוך כדי אימון (תרגיל ראשון: עמידת ידיים)","עובד בלי אינטרנט; שום דבר לא יוצא מהטלפון"]}},
+{ico:"🖥️",name:"homecloud",st:"priv",
+ tags:["Ubuntu Server","Tailscale","Immich","Nextcloud","Pi-hole"],
+ en:{w:"My own cloud on a recycled 2011 MacBook Pro, so I stop paying for storage.",b:["Photos (Immich) and files (Nextcloud) reachable from my phone anywhere, without opening ports","Encrypted DNS for the whole house, plus ad blocking","Monitoring and a dashboard for every service"]},
+ es:{w:"Mi propia nube en un MacBook Pro 2011 reciclado, para dejar de pagar almacenamiento.",b:["Fotos (Immich) y archivos (Nextcloud) accesibles desde el celular en cualquier lugar, sin abrir puertos","DNS cifrado para toda la casa, con bloqueo de anuncios","Monitoreo y un panel con todos los servicios"]},
+ he:{w:"ענן פרטי על מקבוק פרו 2011 ממוחזר, כדי להפסיק לשלם על אחסון.",b:["תמונות (Immich) וקבצים (Nextcloud) זמינים מהטלפון מכל מקום, בלי לפתוח פורטים","DNS מוצפן לכל הבית, כולל חסימת פרסומות","ניטור ולוח בקרה לכל השירותים"]}},
+{ico:"📡",name:"netaudit",st:"priv",
+ tags:["Python","nmap","Shodan","Telegram bot"],
+ en:{w:"Home network auditor that tells me what's connected and what's exposed.",b:["Scans devices and open ports, checks what the internet can see","Shows what my ISP can see of my traffic","Sends alerts and takes commands through a Telegram bot"]},
+ es:{w:"Auditor de red doméstica: me dice qué está conectado y qué está expuesto.",b:["Escanea dispositivos y puertos abiertos, y revisa qué se ve desde internet","Muestra qué puede ver mi proveedor de internet de mi tráfico","Manda alertas y recibe comandos por un bot de Telegram"]},
+ he:{w:"כלי ביקורת לרשת הביתית: מה מחובר ומה חשוף.",b:["סורק מכשירים ופורטים פתוחים ובודק מה נראה מהאינטרנט","מראה מה ספק האינטרנט יכול לראות מהתעבורה שלי","שולח התראות ומקבל פקודות דרך בוט טלגרם"]}},
+{icoImg:"img/cocina.png",name:"Cocina",st:"priv",
+ tags:["Google Apps Script","Sheets API","Siri"],
+ en:{w:"Kitchen inventory to waste less food.",b:["Expiry alerts, meal plan that builds the shopping list","Ask Siri what's about to expire"]},
+ es:{w:"Inventario de cocina para botar menos comida.",b:["Alertas de vencimiento y plan de comidas que arma la lista de compras","Le preguntas a Siri qué está por vencer"]},
+ he:{w:"מלאי מטבח כדי לזרוק פחות אוכל.",b:["התראות על תפוגה ותכנון ארוחות שבונה רשימת קניות","אפשר לשאול את Siri מה עומד לפוג"]}},
+{icoImg:"img/escritorio.png",name:"Escritorio",st:"priv",
+ tags:["Web app","Dashboard"],
+ en:{w:"My personal launcher: one dock for all my apps and data.",b:["Groups every app by area (daily, money, system)","Live summaries pulled from each app"]},
+ es:{w:"Mi lanzador personal: un dock con todas mis apps y datos.",b:["Agrupa las apps por área (diario, dinero, sistema)","Resúmenes en vivo de cada app"]},
+ he:{w:"לאנצ׳ר אישי: דוק אחד לכל האפליקציות והנתונים שלי.",b:["מקבץ את האפליקציות לפי תחום (יומיומי, כסף, מערכת)","סיכומים חיים מכל אפליקציה"]}}
+];
+
+var G=[
+{i:"🔐",en:["Auth & security","Who can get in, and what each user can see."],es:["Auth y seguridad","Quién puede entrar y qué puede ver cada usuario."],he:["הזדהות ואבטחה","מי יכול להיכנס ומה כל משתמש יכול לראות."],
+ items:[["Supabase Auth + Google OAuth",{en:"Sign in with Google in SHAAH, no passwords to manage.",es:"Entrar con Google en SHAAH, sin contraseñas que manejar.",he:"כניסה עם Google ב־SHAAH, בלי סיסמאות לנהל."}],
+  ["Row Level Security (RLS)",{en:"Database rules so each user only reads and writes their own rows.",es:"Reglas en la base de datos para que cada usuario solo lea y escriba sus propias filas.",he:"חוקים במסד הנתונים כך שכל משתמש קורא וכותב רק את השורות שלו."}],
+  ["Tailscale",{en:"Private network between my devices: reach the home server from anywhere without opening router ports.",es:"Red privada entre mis dispositivos: llego al servidor de casa desde cualquier lugar sin abrir puertos del router.",he:"רשת פרטית בין המכשירים שלי: גישה לשרת הביתי מכל מקום בלי לפתוח פורטים בראוטר."}],
+  ["SSH",{en:"Remote terminal to administer the server from my laptop.",es:"Terminal remota para administrar el servidor desde mi laptop.",he:"טרמינל מרוחק לניהול השרת מהלפטופ."}],
+  ["GitHub branch protection",{en:"Nothing reaches production without a pull request.",es:"Nada llega a producción sin un pull request.",he:"שום דבר לא עולה לפרודקשן בלי pull request."}]]},
+{i:"🌐",en:["Domains & DNS","How a name like dafhq.com reaches the right app."],es:["Dominios y DNS","Cómo un nombre como dafhq.com llega a la app correcta."],he:["דומיינים ו־DNS","איך שם כמו dafhq.com מגיע לאפליקציה הנכונה."],
+ items:[["Porkbun",{en:"Registrar for dafhq.com; one subdomain per app (shaah.dafhq.com…).",es:"Registrador de dafhq.com; un subdominio por app (shaah.dafhq.com…).",he:"רשם הדומיין של dafhq.com; תת־דומיין לכל אפליקציה (shaah.dafhq.com…)."}],
+  ["CNAME / ALIAS records + HTTPS",{en:"Point each subdomain to GitHub Pages and get free TLS certificates.",es:"Apuntar cada subdominio a GitHub Pages y obtener certificados TLS gratis.",he:"הפניית כל תת־דומיין ל־GitHub Pages וקבלת תעודות TLS בחינם."}],
+  ["Pi-hole",{en:"DNS server for the whole house that also blocks ads and trackers.",es:"Servidor DNS para toda la casa que además bloquea anuncios y rastreadores.",he:"שרת DNS לכל הבית שגם חוסם פרסומות ומעקב."}],
+  ["DNS over HTTPS (dnsproxy)",{en:"Encrypts DNS lookups so the ISP can't read which sites I visit.",es:"Cifra las consultas DNS para que el proveedor no lea qué sitios visito.",he:"מצפין שאילתות DNS כך שספק האינטרנט לא רואה לאילו אתרים אני נכנס."}]]},
+{i:"🖥️",en:["Self-hosting","Running my own services instead of paying for them."],es:["Servidor propio","Correr mis propios servicios en vez de pagarlos."],he:["אירוח עצמי","להריץ שירותים משלי במקום לשלם עליהם."],
+ items:[["Ubuntu Server",{en:"Linux installed on an old MacBook Pro, running 24/7 on Wi-Fi.",es:"Linux instalado en un MacBook Pro viejo, corriendo 24/7 por Wi‑Fi.",he:"לינוקס על מקבוק פרו ישן שרץ 24/7 על Wi‑Fi."}],
+  ["Immich · Nextcloud",{en:"Self-hosted replacements for Google Photos and Drive.",es:"Reemplazos propios de Google Fotos y Drive.",he:"תחליפים עצמאיים ל־Google Photos ול־Drive."}],
+  ["Homepage · Uptime Kuma",{en:"Dashboard of all services and alerts when one goes down.",es:"Panel con todos los servicios y alertas cuando uno se cae.",he:"לוח בקרה לכל השירותים והתראה כשאחד נופל."}],
+  ["Bash scripts",{en:"Repeatable install, update and migration of every service.",es:"Instalar, actualizar y migrar cada servicio de forma repetible.",he:"התקנה, עדכון והעברה של כל שירות בצורה חוזרת."}]]},
+{i:"⚙️",en:["Build & ship","From code to an app on the phone."],es:["Construir y publicar","Del código a una app en el celular."],he:["בנייה והפצה","מקוד לאפליקציה בטלפון."],
+ items:[["PWA (service worker)",{en:"Web apps that install like native apps and work offline; versioning and cache-busting so updates actually arrive.",es:"Apps web que se instalan como nativas y funcionan sin internet; versionado y cache-busting para que las actualizaciones lleguen.",he:"אפליקציות ווב שמותקנות כמו נייטיב ועובדות אופליין; ניהול גרסאות ו־cache-busting כדי שעדכונים יגיעו."}],
+  ["Supabase (Postgres)",{en:"Backend for SHAAH: database, sync between devices, handling race conditions.",es:"Backend de SHAAH: base de datos, sync entre dispositivos y manejo de condiciones de carrera.",he:"הבקאנד של SHAAH: מסד נתונים, סנכרון בין מכשירים וטיפול ב־race conditions."}],
+  ["Google Apps Script",{en:"Turns Google Sheets into a free API for my kitchen and finance apps.",es:"Convierte Google Sheets en una API gratis para mis apps de cocina y finanzas.",he:"הופך את Google Sheets ל־API חינמי לאפליקציות המטבח והכספים שלי."}],
+  ["Git · GitHub Pages · gh API",{en:"Version control, pull requests and free hosting; Netlify before that.",es:"Control de versiones, pull requests y hosting gratis; antes Netlify.",he:"ניהול גרסאות, pull requests ואירוח חינמי; לפני כן Netlify."}],
+  ["Playwright + unit tests",{en:"Automated browser tests and screenshots before every release.",es:"Tests automáticos en el navegador y capturas antes de cada publicación.",he:"בדיקות אוטומטיות בדפדפן וצילומי מסך לפני כל שחרור."}],
+  ["Google Play Console",{en:"Publishing to Android with a closed testing track.",es:"Publicar en Android con una fase de prueba cerrada.",he:"הפצה לאנדרואיד עם מסלול בדיקה סגור."}]]},
+{i:"📡",en:["Networking","Understanding and protecting the home network."],es:["Redes","Entender y proteger la red de casa."],he:["רשתות","להבין ולהגן על הרשת הביתית."],
+ items:[["nmap",{en:"Finds every device on the network and its open ports.",es:"Encuentra cada dispositivo de la red y sus puertos abiertos.",he:"מוצא כל מכשיר ברשת ואת הפורטים הפתוחים שלו."}],
+  ["UPnP checks",{en:"Detects devices that open router ports on their own.",es:"Detecta dispositivos que abren puertos del router por su cuenta.",he:"מזהה מכשירים שפותחים פורטים בראוטר בעצמם."}],
+  ["Shodan InternetDB",{en:"Checks what the public internet can see about my connection.",es:"Revisa qué ve internet público de mi conexión.",he:"בודק מה האינטרנט הציבורי רואה על החיבור שלי."}],
+  ["Telegram Bot API",{en:"Alerts to my phone and simple commands back to the server.",es:"Alertas al celular y comandos simples de vuelta al servidor.",he:"התראות לטלפון ופקודות פשוטות חזרה לשרת."}]]},
+{i:"🤖",en:["AI-driven development","How I actually build: directing AI agents."],es:["Desarrollo con IA","Cómo construyo de verdad: dirigiendo agentes de IA."],he:["פיתוח מונחה AI","איך אני באמת בונה: מכוון סוכני AI."],
+ items:[["Claude Code (cloud)",{en:"Agents that work on my repos in the cloud, with setup scripts and project rules (CLAUDE.md).",es:"Agentes que trabajan en mis repos en la nube, con scripts de setup y reglas por proyecto (CLAUDE.md).",he:"סוכנים שעובדים על הריפוזיטוריז שלי בענן, עם סקריפטי setup וכללים לכל פרויקט (CLAUDE.md)."}],
+  ["MCP connectors",{en:"Let the AI act on real services: DNS, database, Google Drive, Sheets and Calendar.",es:"Permiten que la IA actúe sobre servicios reales: DNS, base de datos, Google Drive, Sheets y Calendar.",he:"מאפשרים ל־AI לפעול על שירותים אמיתיים: DNS, מסד נתונים, Google Drive, Sheets ו־Calendar."}],
+  ["Multi-agent orchestration",{en:"A coordinator agent decides when to split work and how many sub-agents to use.",es:"Un agente coordinador decide cuándo dividir el trabajo y cuántos sub-agentes usar.",he:"סוכן מתאם מחליט מתי לפצל עבודה וכמה תת־סוכנים להפעיל."}],
+  ["Computer use",{en:"AI operating my Mac and iPhone screens for tasks with no API.",es:"La IA maneja la pantalla de mi Mac y mi iPhone para tareas sin API.",he:"ה־AI מפעיל את המסך של המק והאייפון למשימות בלי API."}]]},
+{i:"🧩",en:["Other","Side builds that taught me something new."],es:["Otros","Proyectos paralelos que me enseñaron algo nuevo."],he:["עוד","פרויקטים צדדיים שלימדו אותי משהו חדש."],
+ items:[["MediaPipe Pose",{en:"On-device body tracking from the camera (Coach).",es:"Detección del cuerpo con la cámara, en el dispositivo (Coach).",he:"זיהוי גוף מהמצלמה על המכשיר (Coach)."}],
+  ["Node.js + Rekordbox",{en:"Broadcast the track playing in a live DJ set to a Telegram channel.",es:"Transmitir a un canal de Telegram el tema que suena en un set de DJ en vivo.",he:"שידור השיר שמתנגן בסט DJ חי לערוץ טלגרם."}],
+  ["Swift · Tauri",{en:"Native macOS apps: a menu-bar focus tool and an emulator mod manager.",es:"Apps nativas de macOS: una herramienta de foco en la barra de menú y un gestor de mods para emuladores.",he:"אפליקציות macOS: כלי פוקוס בשורת התפריט ומנהל מודים לאמולטורים."}],
+  ["Siri Shortcuts",{en:"Voice access to my own apps' data.",es:"Acceso por voz a los datos de mis apps.",he:"גישה קולית לנתונים של האפליקציות שלי."}]]}
+];
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(l){
+ var t=T[l],h=document.documentElement;h.lang=l;h.dir=t.dir;
+ var o='<nav><div class="brand">DAF<span>·</span>HQ</div><div class="navr"><span class="links"><a href="#projects">'+t.nav[0]+'</a> &nbsp; <a href="#toolkit">'+t.nav[1]+'</a> &nbsp; <a href="#contact">'+t.nav[2]+'</a></span><div class="lang">'+
+  ['en','he','es'].map(function(k){return '<button data-k="'+k+'" class="'+(k===l?'on':'')+'">'+({en:'EN',he:'עב',es:'ES'})[k]+'</button>'}).join('')+'</div></div></nav>';
+ o+='<header><p class="kicker">'+t.kicker+'</p><h1>'+t.h1+'</h1><p class="lead">'+t.lead+'</p><div class="ctas"><a class="btn pri" href="#projects">'+t.cta1+'</a><a class="btn sec" href="https://github.com/trypartylol-max" rel="noopener">'+t.cta2+' ↗</a></div><span class="pill">● '+t.open+'</span></header>';
+ o+='<h2 id="projects">'+t.projT+'</h2><p class="sub">'+t.projS+'</p><div class="proj">';
+ P.forEach(function(p){var c=p[l];
+  var media=p.shot?'<div class="shot"><img src="'+p.shot+'" alt="'+p.name+'" loading="lazy" width="390" height="844"></div>':'<div class="ico">'+(p.icoImg?'<img src="'+p.icoImg+'" alt="">':p.ico)+'</div>';
+  o+='<div class="p">'+media+'<div><h3>'+(p.url?'<a href="'+p.url+'" style="color:#fff">'+p.name+' ↗</a>':p.name)+'</h3><p class="what">'+esc(c.w)+'</p><ul>'+c.b.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="tags">'+p.tags.map(function(x){return '<span class="tag">'+x+'</span>'}).join('')+'</div><div class="st"><b>●</b> '+t.status[p.st]+'</div></div></div>';
+ });
+ o+='</div><h2 id="toolkit">'+t.toolT+'</h2><p class="sub">'+t.toolS+'</p><div class="grid">';
+ G.forEach(function(g){o+='<div class="card"><h3><span>'+g.i+'</span>'+esc(g[l][0])+'</h3><p class="why">'+esc(g[l][1])+'</p><dl>'+g.items.map(function(it){return '<dt dir="ltr" style="text-align:start">'+esc(it[0])+'</dt><dd>'+esc(it[1][l])+'</dd>'}).join('')+'</dl></div>'});
+ o+='</div><h2 id="contact">'+t.conT+'</h2><div class="contact"><p>'+t.conP+'</p><a class="btn pri" href="https://github.com/trypartylol-max" rel="noopener">GitHub ↗</a></div>';
+ o+='<footer><span>© 2026 DAF HQ · David Apps Factory</span><span>'+t.upd+'</span></footer>';
+ document.getElementById('app').innerHTML=o;
+ Array.prototype.forEach.call(document.querySelectorAll('.lang button'),function(b){b.onclick=function(){try{localStorage.setItem('lang',b.dataset.k)}catch(e){}render(b.dataset.k)}});
+}
+var l='en';try{l=localStorage.getItem('lang')||l}catch(e){}
+if(!T[l])l='en';
+render(l);
+})();
+</script>
+<noscript><div class="wrap"><h1>DAF HQ · David Apps Factory</h1><p>Projects: SHAAH (shaah.dafhq.com), Coach, homecloud, netaudit. <a href="https://github.com/trypartylol-max">GitHub</a></p></div></noscript>
+</body>
+</html>

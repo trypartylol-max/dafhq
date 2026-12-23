@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<!-- Google tag (Google Analytics) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TQ3QJR78"></script>
+<!-- Google tag (Google Analytics) · consent mode: nothing is stored until the visitor accepts -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  var _c=null;try{_c=localStorage.getItem('consent')}catch(e){}
+  gtag('consent','default',{analytics_storage:_c==='granted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TQ3QJR78"></script>
+<script>
   gtag('js', new Date());
   dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07070f">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; img-src 'self' data: https://www.google.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; img-src 'self' data: https://www.google.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>DAF HQ · David Apps Factory</title>
 <meta name="description" content="David builds his own apps with AI: a habit tracker, a camera-based technique coach, a self-hosted home server and more. Projects and the tools behind them.">
@@ -21,6 +25,8 @@
 <meta property="og:image" content="https://dafhq.com/img/og.png">
 <meta property="og:url" content="https://dafhq.com/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dafhq.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"David Lerner","alternateName":"דויד לרנר","url":"https://dafhq.com/","email":"mailto:hello.shaah.app@gmail.com","telephone":"<telefono>","jobTitle":"AI tools & automation builder","address":{"@type":"PostalAddress","addressLocality":"Tel Aviv","addressCountry":"IL"},"knowsLanguage":["en","he","es"],"knowsAbout":["AI agents","Claude Code","MCP","Supabase","PWA","Google Apps Script","Python","Self-hosting","DNS"],"sameAs":["https://github.com/trypartylol-max"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070f'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%2322e36a' text-anchor='middle'%3EDAF%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <style>
@@ -81,12 +87,23 @@
   .contact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
   .contact p{margin:0;max-width:560px}
   .cl{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;font-size:15px}
+  .hero{display:flex;gap:22px;align-items:center;margin-bottom:14px}
+  .av{flex:0 0 76px;width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#0f3d22,#22e36a);display:flex;align-items:center;justify-content:center;color:#07070f;font-weight:800;font-size:28px;letter-spacing:.02em;border:2px solid rgba(34,227,106,.5);overflow:hidden}
+  .av img{width:100%;height:100%;object-fit:cover}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:120px}
+  .stat b{display:block;color:#fff;font-size:24px;line-height:1.1}
+  .stat span{color:var(--muted);font-size:13px}
+  .p .shot video{display:block;width:132px;height:auto}
+  #consent{position:fixed;inset:auto 16px 16px 16px;max-width:560px;margin:0 auto;z-index:9;background:#12121f;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.5);font-size:14px}
+  #consent p{margin:0 0 12px}
+  #consent .ctas .btn{padding:8px 14px;font-size:14px;cursor:pointer;border:0;font-family:inherit}
   footer{margin:54px 0 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   @media (max-width:760px){
     .proj{grid-template-columns:1fr}
     .p{flex-direction:column}
     .p .shot{flex:none;align-self:stretch;max-height:300px}
-    .p .shot img{width:100%}
+    .p .shot img,.p .shot video{width:100%}
     .navr .links{display:none}
   }
 </style>
@@ -107,7 +124,7 @@ en:{dir:"ltr",
  projT:"Projects",projS:"Things I built and actually use. Each one taught me a piece of the stack.",
  toolT:"Toolkit · 2026",toolS:"The tools I learned this year, grouped by what they solve, and what I used each one for.",
  conT:"Let's talk",conP:"If you're hiring for AI, automation or solutions roles, or just want to see how something here was built, write or call me.",
- upd:"Last updated: December 2026",name:"David Lerner",loc:"Tel Aviv, Israel · EN · HE · ES",mail:"Email me",
+ upd:"Last updated: December 2026",cv:"Download CV",cvf:"cv/David_Lerner_CV_EN.pdf",stats:[["6","apps built"],["2","live in production"],["24/7","home server"],["3","languages"]],ck:["This site uses Google Analytics to count visits. Nothing is stored unless you accept.","Accept","Reject"],name:"David Lerner",loc:"Tel Aviv, Israel · EN · HE · ES",mail:"Email me",
  status:{live:"Live",priv:"Private · personal use",dev:"In progress"}
 },
 es:{dir:"ltr",
@@ -120,7 +137,7 @@ es:{dir:"ltr",
  projT:"Proyectos",projS:"Cosas que construí y que uso de verdad. Cada una me enseñó una parte del stack.",
  toolT:"Herramientas · 2026",toolS:"Lo que aprendí este año, agrupado por el problema que resuelve y para qué usé cada cosa.",
  conT:"Hablemos",conP:"Si buscas a alguien para IA, automatización o soluciones, o quieres ver cómo construí algo de acá, escríbeme o llámame.",
- upd:"Actualizado: diciembre 2026",name:"David Lerner",loc:"Tel Aviv, Israel · EN · HE · ES",mail:"Escríbeme",
+ upd:"Actualizado: diciembre 2026",cv:"Descargar CV",cvf:"cv/David_Lerner_CV_EN.pdf",stats:[["6","apps construidas"],["2","en producción"],["24/7","servidor en casa"],["3","idiomas"]],ck:["Este sitio usa Google Analytics para contar visitas. No se guarda nada a menos que aceptes.","Aceptar","Rechazar"],name:"David Lerner",loc:"Tel Aviv, Israel · EN · HE · ES",mail:"Escríbeme",
  status:{live:"Publicada",priv:"Privada · uso personal",dev:"En desarrollo"}
 },
 he:{dir:"rtl",
@@ -133,12 +150,12 @@ he:{dir:"rtl",
  projT:"פרויקטים",projS:"דברים שבניתי ושאני באמת משתמש בהם. כל אחד לימד אותי חלק אחר מה־stack.",
  toolT:"ארגז כלים · 2026",toolS:"הכלים שלמדתי השנה, לפי הבעיה שהם פותרים, ולמה השתמשתי בכל אחד.",
  conT:"בואו נדבר",conP:"אם אתם מגייסים לתפקידי AI, אוטומציה או פתרונות, או רוצים לראות איך בניתי משהו כאן, אפשר לכתוב או להתקשר.",
- upd:"עודכן: דצמבר 2026",name:"דויד לרנר",loc:"תל אביב · אנגלית · עברית · ספרדית",mail:"שלחו מייל",
+ upd:"עודכן: דצמבר 2026",cv:"הורדת קורות חיים",cvf:"cv/David_Lerner_CV_HE.pdf",stats:[["6","אפליקציות שבניתי"],["2","באוויר"],["24/7","שרת ביתי"],["3","שפות"]],ck:["האתר משתמש ב־Google Analytics כדי לספור ביקורים. שום דבר לא נשמר אם לא תאשרו.","אישור","דחייה"],name:"דויד לרנר",loc:"תל אביב · אנגלית · עברית · ספרדית",mail:"שלחו מייל",
  status:{live:"באוויר",priv:"פרטי · לשימוש אישי",dev:"בפיתוח"}
 }};
 
 var P=[
-{shot:"img/shaah.jpg",name:"SHAAH",url:"https://shaah.dafhq.com",st:"live",
+{shot:"img/shaah.jpg",video:"media/shaah-demo.mp4",name:"SHAAH",url:"https://shaah.dafhq.com",st:"live",
  tags:["PWA","Supabase","Google OAuth","RLS","Android"],
  en:{w:"Habit tracker that grades every day from F to S+.",b:["Weighted scoring in 3 levels (core, habits, bonus) with history by week, month and year","Real-time sync between iPhone, Android and desktop, with per-user data protection","Routine runner with timers; closed testing on Google Play"]},
  es:{w:"Tracker de hábitos que le pone nota a cada día, de F a S+.",b:["Puntaje ponderado en 3 niveles (core, hábitos, bonus) con historial por semana, mes y año","Sync en tiempo real entre iPhone, Android y escritorio, con los datos protegidos por usuario","Rutinas con temporizador; en prueba cerrada en Google Play"]},
@@ -216,17 +233,20 @@ function render(l){
  var t=T[l],h=document.documentElement;h.lang=l;h.dir=t.dir;
  var o='<nav><div class="brand">DAF<span>·</span>HQ</div><div class="navr"><span class="links"><a href="#projects">'+t.nav[0]+'</a> &nbsp; <a href="#toolkit">'+t.nav[1]+'</a> &nbsp; <a href="#contact">'+t.nav[2]+'</a></span><div class="lang">'+
   ['en','he','es'].map(function(k){return '<button data-k="'+k+'" class="'+(k===l?'on':'')+'">'+({en:'EN',he:'עב',es:'ES'})[k]+'</button>'}).join('')+'</div></div></nav>';
- o+='<header><p class="kicker">'+t.kicker+'</p><h1>'+t.h1+'</h1><p class="lead">'+t.lead+'</p><div class="ctas"><a class="btn pri" href="#projects">'+t.cta1+'</a><a class="btn sec" href="https://github.com/trypartylol-max" rel="noopener">'+t.cta2+' ↗</a><a class="btn sec" href="#contact">'+t.nav[2]+'</a></div><span class="pill">● '+t.open+'</span></header>';
+ o+='<header><div class="hero"><div class="av" aria-hidden="true">DL</div><p class="kicker" style="margin:0">'+t.kicker+'</p></div><h1>'+t.h1+'</h1><p class="lead">'+t.lead+'</p><div class="ctas"><a class="btn pri" href="#projects">'+t.cta1+'</a><a class="btn sec" href="https://github.com/trypartylol-max" rel="noopener">'+t.cta2+' ↗</a><a class="btn sec" href="'+t.cvf+'" download>⬇ '+t.cv+'</a><a class="btn sec" href="#contact">'+t.nav[2]+'</a></div><span class="pill">● '+t.open+'</span><div class="stats">'+t.stats.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div></header>';
  o+='<h2 id="projects">'+t.projT+'</h2><p class="sub">'+t.projS+'</p><div class="proj">';
  P.forEach(function(p){var c=p[l];
-  var media=p.shot?'<div class="shot"><img src="'+p.shot+'" alt="'+p.name+'" loading="lazy" width="390" height="844"></div>':'<div class="ico">'+(p.icoImg?'<img src="'+p.icoImg+'" alt="">':p.ico)+'</div>';
+  var media=p.video?'<div class="shot"><video src="'+p.video+'" poster="'+p.shot+'" autoplay muted loop playsinline preload="metadata" width="390" height="844" aria-label="'+p.name+' demo"></video></div>':p.shot?'<div class="shot"><img src="'+p.shot+'" alt="'+p.name+'" loading="lazy" width="390" height="844"></div>':'<div class="ico">'+(p.icoImg?'<img src="'+p.icoImg+'" alt="">':p.ico)+'</div>';
   o+='<div class="p">'+media+'<div><h3>'+(p.url?'<a href="'+p.url+'" style="color:#fff">'+p.name+' ↗</a>':p.name)+'</h3><p class="what">'+esc(c.w)+'</p><ul>'+c.b.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="tags">'+p.tags.map(function(x){return '<span class="tag">'+x+'</span>'}).join('')+'</div><div class="st"><b>●</b> '+t.status[p.st]+'</div></div></div>';
  });
  o+='</div><h2 id="toolkit">'+t.toolT+'</h2><p class="sub">'+t.toolS+'</p><div class="grid">';
  G.forEach(function(g){o+='<div class="card"><h3><span>'+g.i+'</span>'+esc(g[l][0])+'</h3><p class="why">'+esc(g[l][1])+'</p><dl>'+g.items.map(function(it){return '<dt dir="ltr" style="text-align:start">'+esc(it[0])+'</dt><dd>'+esc(it[1][l])+'</dd>'}).join('')+'</dl></div>'});
- o+='</div><h2 id="contact">'+t.conT+'</h2><div class="contact"><div><p style="color:#fff;font-weight:700;font-size:18px;margin-bottom:6px">'+t.name+'</p><p>'+t.conP+'</p><ul class="cl"><li>✉️ <a href="mailto:hello.shaah.app@gmail.com">hello.shaah.app@gmail.com</a></li><li>📞 <a href="tel:<telefono>" dir="ltr"><telefono></a></li><li>💬 <a href="https://wa.me/<telefono>" rel="noopener">WhatsApp</a></li><li>🐙 <a href="https://github.com/trypartylol-max" rel="noopener">github.com/trypartylol-max</a></li><li>📍 '+t.loc+'</li></ul></div><div class="ctas"><a class="btn pri" href="mailto:hello.shaah.app@gmail.com">'+t.mail+'</a><a class="btn sec" href="https://wa.me/<telefono>" rel="noopener">WhatsApp ↗</a></div></div>';
+ o+='</div><h2 id="contact">'+t.conT+'</h2><div class="contact"><div><p style="color:#fff;font-weight:700;font-size:18px;margin-bottom:6px">'+t.name+'</p><p>'+t.conP+'</p><ul class="cl"><li>✉️ <a href="mailto:hello.shaah.app@gmail.com">hello.shaah.app@gmail.com</a></li><li>📞 <a href="tel:<telefono>" dir="ltr"><telefono></a></li><li>💬 <a href="https://wa.me/<telefono>" rel="noopener">WhatsApp</a></li><li>🐙 <a href="https://github.com/trypartylol-max" rel="noopener">github.com/trypartylol-max</a></li><li>📍 '+t.loc+'</li></ul></div><div class="ctas"><a class="btn pri" href="mailto:hello.shaah.app@gmail.com">'+t.mail+'</a><a class="btn sec" href="https://wa.me/<telefono>" rel="noopener">WhatsApp ↗</a><a class="btn sec" href="'+t.cvf+'" download>⬇ '+t.cv+'</a></div></div>';
+ var cs=null;try{cs=localStorage.getItem('consent')}catch(e){}
+ if(!cs)o+='<div id="consent" role="dialog"><p>'+t.ck[0]+'</p><div class="ctas"><button class="btn pri" data-c="granted">'+t.ck[1]+'</button><button class="btn sec" data-c="denied" style="background:none">'+t.ck[2]+'</button></div></div>';
  o+='<footer><span>© 2026 DAF HQ · David Apps Factory</span><span>'+t.upd+'</span></footer>';
  document.getElementById('app').innerHTML=o;
+ Array.prototype.forEach.call(document.querySelectorAll('#consent button'),function(b){b.onclick=function(){var v=b.dataset.c;try{localStorage.setItem('consent',v)}catch(e){}if(v==='granted'){gtag('consent','update',{analytics_storage:'granted'})}var el=document.getElementById('consent');if(el)el.remove()}});
  Array.prototype.forEach.call(document.querySelectorAll('.lang button'),function(b){b.onclick=function(){try{localStorage.setItem('lang',b.dataset.k)}catch(e){}render(b.dataset.k)}});
 }
 var l='en';try{l=localStorage.getItem('lang')||l}catch(e){}

@@ -114,6 +114,26 @@
   .vers p{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}.vers b{color:#fff;margin-inline-end:8px}
   .vers li:last-child{grid-column:1/-1}.vers li:last-child img{opacity:1;border:2px solid var(--accent);border-radius:16px}.vers li:last-child p{color:#fff;font-size:17px}
   .chg p{margin:0;align-self:center}
+  /* lo aprendido: hitos sobre una línea; el elegido se lee debajo */
+  .mile{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -22px;padding:4px 22px 10px;scroll-padding:0 22px}.mile::-webkit-scrollbar{display:none}
+  .mile button{flex:0 0 min(62vw,240px);display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:start;padding:6px 0;background:none;border:0;color:var(--soft);font:inherit;text-align:start;cursor:pointer}
+  .mile button:focus-visible{outline:0}
+  .mile small{font-size:15px;line-height:1.4;color:var(--muted);white-space:nowrap}
+  .mile i{position:relative;align-self:stretch;height:20px;margin:12px 0 16px}
+  .mile i::before{content:"";position:absolute;inset:9px 0 auto;height:2px;background:#34344f}
+  .mile i::after{content:"";position:absolute;top:2px;inset-inline-start:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid #55556f;transition:box-shadow .2s}
+  .mile .past i::before{background:var(--accent)}
+  .mile .past i::after,.mile [aria-selected=true] i::after{background:var(--accent);border-color:var(--accent)}
+  .mile [aria-selected=true] i::after{box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--accent)}
+  .mile button:focus-visible i::after{box-shadow:0 0 0 5px var(--bg),0 0 0 8px #fff}
+  .mile button:last-child i::before{background:linear-gradient(to right,#34344f,transparent)}[dir=rtl] .mile button:last-child i::before{background:linear-gradient(to left,#34344f,transparent)}
+  .mile b{padding-inline-end:22px;font:700 21px/1.2 var(--disp);letter-spacing:-.015em;color:var(--soft);text-wrap:balance}
+  .mile button:hover b,.mile [aria-selected=true] b{color:#fff}.mile [aria-selected=true] small{color:var(--text)}
+  .mile em{margin-top:8px;padding-inline-end:22px;font-style:normal;font-weight:600;font-size:15px;line-height:1.35;color:#7df0a8}
+  .mpan{display:grid;margin-top:18px;padding:24px 22px;border-radius:20px;background:var(--panel)}
+  .mpan>div{grid-area:1/1;visibility:hidden}.mpan>.on{visibility:visible}
+  .mpan .mlead{color:#fff;font-size:19px;line-height:1.4}
+  @media (min-width:1000px){.mile{margin:0;padding:4px 0 10px;overflow:visible}.mile button{flex:1 1 0;min-width:0}.mpan{margin-top:26px;padding:34px 38px}.mpan .mlead{font-size:22px}}
   /* herramientas: cada una con su prueba */
   .tools{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
   .tools li{display:grid;gap:2px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -273,7 +293,7 @@ function render(l){
   fold('homecloud','<img src="img/apps/homecloud.svg" alt="" width="56" height="56"><span><b>homecloud</b><span>'+t.cloud+'</span></span>','<div class="net"><div class="nd"><b>'+t.hc.dev[0]+'</b><span>'+t.hc.dev[1]+'</span></div><div class="ln"><span>'+t.hc.ln+'</span></div><div class="nd srv"><b>MacBook Pro 2011</b><span>'+t.hc.srv+'</span><ul>'+t.hc.app.map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')+'</ul></div><div class="ln"></div><div class="nd"><b>'+t.hc.out[0]+'</b><span>'+t.hc.out[1]+'</span></div></div><div class="tri">'+t.hc.pr.map(function(x){return '<div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('')+'</div>'+chips('Linux, Docker, Self-hosting'))+'</div>';
 var H=[[1038,576],[1026,480],[1026,486],[1026,534],[1020,510],[1158,426]];
  var hd=function(x){return '<span><b>'+x[0]+'</b><span>'+x[1]+'</span></span>'};
- o+='<h2 id="learn">'+t.leT+'</h2><p class="sub">'+t.leS+'</p><div class="folds plain">'+t.le.map(function(x,i){return fold('','<span><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></span><em>'+x[3]+'</em>','<div class="les"><p>'+x[4]+'</p><p><b>'+t.lesson+'</b> '+x[5]+'</p>'+(LK[i]?'<a href="'+GH+LK[i]+'" rel="noopener">'+t.proof+'</a>':'')+'</div>')}).join('')+'</div>';
+ o+='<h2 id="learn">'+t.leT+'</h2><p class="sub">'+t.leS+'</p><div class="mile" role="tablist" aria-labelledby="learn">'+t.le.map(function(x,i){return '<button type="button" role="tab" id="mt'+i+'" aria-controls="mp'+i+'"><small>'+x[0]+'</small><i></i><b>'+x[1]+'</b><em>'+x[3]+'</em></button>'}).join('')+'</div><div class="mpan">'+t.le.map(function(x,i){return '<div class="les" role="tabpanel" id="mp'+i+'" aria-labelledby="mt'+i+'"><p class="mlead">'+x[2]+'</p><p>'+x[4]+'</p><p><b>'+t.lesson+'</b> '+x[5]+'</p>'+(LK[i]?'<a href="'+GH+LK[i]+'" rel="noopener">'+t.proof+'</a>':'')+'</div>'}).join('')+'</div>';
  o+='<h2 id="build">'+t.chT+'</h2><p class="sub">'+t.chS+'</p><div class="folds plain">'+
   fold('',hd(t.x1),'<ol class="vers">'+t.v.map(function(c,i){return '<li><div><img src="img/work-'+(i+1)+'.jpg" alt="" loading="lazy" width="'+H[i][0]+'" height="'+H[i][1]+'"></div><p><b>'+(i+1)+'</b>'+c+'</p></li>'}).join('')+'</ol>')+
   fold('',hd(t.x2),'<div class="chg">'+fig('shaah-may',804,1004,t.may)+fig('shaah-now',804,1004,t.now)+'<p>'+t.res+'</p></div>')+
@@ -292,6 +312,9 @@ var H=[[1038,576],[1026,480],[1026,486],[1026,534],[1020,510],[1158,426]];
  each('video',function(v){if(calm){v.removeAttribute('autoplay');v.pause();v.controls=true;return}if(window.IntersectionObserver)new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()},{threshold:.2}).observe(v)});
  each('#consent button',function(b){b.onclick=function(){var v=b.dataset.c;try{localStorage.setItem('consent',v)}catch(e){}if(v==='granted'){gtag('consent','update',{analytics_storage:'granted'})}var el=document.getElementById('consent');if(el)el.remove()}});
  var opn=function(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView()}};opn();window.onhashchange=opn;
+ // Hitos: clic o flechas; la línea se pinta hasta el elegido.
+ var ms=[].slice.call(document.querySelectorAll('.mile button')),pick=function(n,go){ms.forEach(function(b,i){b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1;b.classList.toggle('past',i<n);document.getElementById('mp'+i).classList.toggle('on',i===n)});if(go){ms[n].focus({preventScroll:true});ms[n].scrollIntoView({block:'nearest',inline:'start',behavior:calm?'auto':'smooth'})}};
+ ms.forEach(function(b,i){b.onclick=function(){pick(i,1)};b.onkeydown=function(e){var f=t.dir==='rtl'?-1:1,n={ArrowRight:i+f,ArrowLeft:i-f,Home:0,End:ms.length-1}[e.key];if(n===undefined)return;e.preventDefault();pick((n+ms.length)%ms.length,1)}});pick(0);
  each('.lang button',function(b){b.onclick=function(){try{localStorage.setItem('lang',b.dataset.k)}catch(e){}render(b.dataset.k)}});
 }
 var l='en';try{l=localStorage.getItem('lang')||l}catch(e){}

@@ -99,7 +99,8 @@
   .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:120px}
   .stat b{display:block;color:#fff;font-size:24px;line-height:1.1}
   .stat span{color:var(--muted);font-size:13px}
-  .p .shot video{display:block;width:132px;height:auto}
+  .p .shot video{display:block;width:100%;height:auto}
+  .p .shot.reel{flex:0 0 190px}
   #consent{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;max-width:400px;margin:0 auto;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#12121f;border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);font-size:14px}
   [dir=rtl] #consent{padding:6px 14px 6px 6px}
   #consent p{margin:0}
@@ -112,6 +113,7 @@
     .p{flex-direction:column}
     .p .shot{flex:none;align-self:stretch;max-height:300px}
     .p .shot img,.p .shot video{width:100%}
+    .p .shot.reel{flex:none;align-self:center;width:min(100%,250px);max-height:none}
     .navr .links{display:none}
     nav{padding:18px 0 10px}
     .mnav{display:flex;position:sticky;top:0;z-index:5;margin:0 -22px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -175,7 +177,7 @@ he:{dir:"rtl",
 }};
 
 var P=[
-{shot:"img/shaah.jpg",video:"media/shaah-demo.mp4",name:"SHAAH",url:"https://shaah.dafhq.com",demo:"https://shaah.dafhq.com/demo",st:"live",
+{shot:"img/shaah-reel.jpg",video:"media/shaah-reel.mp4",name:"SHAAH",url:"https://shaah.dafhq.com",demo:"https://shaah.dafhq.com/demo",st:"live",
  tags:["PWA","Supabase","Google OAuth","RLS","Android"],
  en:{w:"Habit tracker that grades every day from F to S+.",b:["Weighted scoring in 3 levels (core, habits, bonus) with history by week, month and year","Real-time sync between iPhone, Android and desktop, with per-user data protection","Routine runner with timers; closed testing on Google Play"]},
  es:{w:"Tracker de hábitos que le pone nota a cada día, de F a S+.",b:["Puntaje ponderado en 3 niveles (core, hábitos, bonus) con historial por semana, mes y año","Sync en tiempo real entre iPhone, Android y escritorio, con los datos protegidos por usuario","Rutinas con temporizador; en prueba cerrada en Google Play"]},
@@ -259,7 +261,7 @@ function render(l){
  o+='<header><div class="hero"><div class="av"><img src="img/david.jpg" alt="David Lerner" width="160" height="160"></div><div><p class="kicker" style="margin:0">'+t.kicker+'</p><span class="pill">● '+t.open+'</span></div></div><h1>'+t.h1+'</h1><p class="lead">'+t.lead+'</p><div class="ctas"><a class="btn pri" href="'+t.cvf+'" download>⬇ '+t.cv+'</a><a class="btn pri2" href="#contact">'+t.nav[2]+'</a><a class="btn sec" href="#projects">'+t.cta1+'</a><a class="ghl" href="https://github.com/trypartylol-max" rel="noopener">'+t.cta2+' ↗</a></div><div class="stats">'+t.stats.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div></header>';
  o+='<h2 id="projects">'+t.projT+'</h2><p class="sub">'+t.projS+'</p><div class="proj">';
  P.forEach(function(p){var c=p[l];
-  var media=p.video?'<div class="shot"><video src="'+p.video+'" poster="'+p.shot+'" autoplay muted loop playsinline preload="metadata" width="390" height="844" aria-label="'+p.name+' demo"></video></div>':p.shot?'<div class="shot"><img src="'+p.shot+'" alt="'+p.name+'" loading="lazy" width="390" height="844"></div>':'<div class="ico">'+(p.icoImg?'<img src="'+p.icoImg+'" alt="">':p.ico)+'</div>';
+  var media=p.video?'<div class="shot reel"><video src="'+p.video+'" poster="'+p.shot+'" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="'+p.name+' demo"></video></div>':p.shot?'<div class="shot"><img src="'+p.shot+'" alt="'+p.name+'" loading="lazy" width="390" height="844"></div>':'<div class="ico">'+(p.icoImg?'<img src="'+p.icoImg+'" alt="">':p.ico)+'</div>';
   o+='<div class="p">'+media+'<div><h3>'+(p.url?'<a href="'+p.url+'" style="color:#fff">'+p.name+' ↗</a>':p.name)+'</h3><p class="what">'+esc(c.w)+'</p><ul>'+c.b.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="tags">'+p.tags.map(function(x){return '<span class="tag">'+x+'</span>'}).join('')+'</div><div class="st"><b>●</b> '+t.status[p.st]+'</div>'+(p.demo?'<a class="btn pri demo" href="'+p.demo+'">'+t.demo+' →</a>':'')+'</div></div>';
  });
  o+='</div><h2 id="toolkit">'+t.toolT+'</h2><p class="sub">'+t.toolS+'</p><div class="grid">';

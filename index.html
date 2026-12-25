@@ -70,28 +70,33 @@
   .feat h3{display:flex;align-items:center;gap:14px;font-size:46px;margin-bottom:12px}.feat h3 img{width:52px;height:52px;border-radius:14px}
   .what{margin:0 0 18px;color:var(--soft)}
   .feat .what{color:#fff;font-size:20px;line-height:1.35}
-  .gr{display:flex;align-items:baseline;gap:14px;margin:0 0 22px;font:700 30px/1 var(--disp)}[dir=rtl] .gr{justify-content:flex-end}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:84px;margin:0 0 8px;max-width:420px}.bars i{flex:1;border-radius:3px 3px 0 0}.barsc{margin:0 0 22px}
   .feat .month{width:100%;height:auto;margin-top:26px;border-radius:12px;border:1px solid #2a2a42}
   .live{display:none}
-  /* resto de proyectos: primero se ve, después se lee */
-  .work{margin-top:64px}
-  .work>:first-child{margin-bottom:20px}
-  .work h3{margin-bottom:8px}.work .what{margin-bottom:12px}
-  .stack{margin:0 0 16px;font-size:15px;color:var(--muted)}
-  .shot{overflow:hidden;border-radius:16px;border:1px solid #2a2a42;background:var(--panel)}
-  .shot img,.shot video{width:100%;height:auto}
-  .tall{height:430px}.tall img{height:100%;object-fit:cover;object-position:top}
-  .duo{display:grid;gap:0}
+  /* menús que se abren */
+  .stack{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0}.stack li{padding:5px 12px;border-radius:8px;background:#0f2a1c;color:#7df0a8;font-size:15px;font-weight:600;line-height:1.35}
+  .shot{overflow:hidden;border-radius:16px;border:1px solid #2a2a42;background:var(--panel)}.shot img,.shot video{width:100%;height:auto}
+  .ph{height:460px;padding:26px 0 0}.ph img{width:min(300px,82%);margin:0 auto;border-radius:22px 22px 0 0;border:1px solid #34344f;border-bottom:0}
+  .folds{margin-top:36px;border-top:1px solid var(--line)}.plain{margin-top:0}
+  .fold{border-bottom:1px solid var(--line)}
+  summary{display:flex;align-items:center;gap:16px;padding:16px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+  summary>img{width:56px;height:56px;flex:none}summary>span{flex:1;min-width:0}
+  summary b{display:block;font:700 22px/1.2 var(--disp);letter-spacing:-.02em;color:#fff}summary span span{display:block;margin-top:3px;color:var(--soft);font-size:15.5px;line-height:1.4}
+  summary small{display:block;margin-bottom:4px;font-size:14.5px;color:var(--muted)}summary em{flex:none;font-style:normal;font-weight:600;font-size:15px;color:#7df0a8}
+  .les{max-width:66ch}.les p{margin:0 0 14px}.les b{color:#fff}
+  .chev{width:24px;height:24px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[open]>summary .chev{transform:rotate(180deg);stroke:var(--accent)}
+  .in{padding:8px 0 36px}.in p{color:var(--soft)}
+  .duo2{display:grid;gap:22px}.duo2 p{margin:0 0 16px}
   /* un cambio real */
   .chg{display:grid;gap:30px;margin-top:8px}
   .chg figure{margin:0}.chg figure img{width:100%;height:auto;border-radius:18px;border:1px solid #34344f}
   .chg figcaption{margin-top:12px;font-weight:600;color:#fff}
-  .talk{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-  .talk p{margin:0}.who{font-size:14.5px;color:var(--muted)}
-  .say{padding:13px 16px;border-radius:16px;border-end-start-radius:4px;background:var(--raise);color:#fff;max-width:36ch}
-  .say.dav{align-self:flex-end;background:#12402a;border-end-start-radius:16px;border-end-end-radius:4px}.who.dav{align-self:flex-end}
-  .res{margin-top:8px!important;padding-top:18px;border-top:1px solid var(--line);width:100%}
-  .res b{color:#fff}
+  .vers{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}
+  .vers div{display:flex;align-items:flex-end}.vers img{width:100%;height:auto;border-radius:10px;border:1px solid #2a2a42;opacity:.82}
+  .vers p{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}.vers b{color:#fff;margin-inline-end:8px}
+  .vers li:last-child{grid-column:1/-1}.vers li:last-child img{opacity:1;border:2px solid var(--accent);border-radius:16px}.vers li:last-child p{color:#fff;font-size:17px}
+  .chg p{margin:0;align-self:center}
   /* herramientas: cada una con su prueba */
   .tools{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
   .tools li{display:grid;gap:2px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -105,12 +110,12 @@
   #consent p{margin:0}#consent .ctas{flex-wrap:nowrap;gap:6px}#consent .btn{min-width:48px;min-height:44px;padding:0 12px;font-size:14px}#consent .sec{border:0}
   @media (max-width:639px){
     .stage video{width:min(100%,250px)}.stage .cap{text-align:center}
-    h2{margin-top:72px}.work{margin-top:48px}
-    .duo{grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}.duo .work{margin:0}.duo .tall{height:250px}.duo h3{font-size:25px}.duo .what{font-size:15.5px;line-height:1.4}.duo .stack{font-size:14px;margin:0}.duo .work>:first-child{margin-bottom:14px}
-    .chg{grid-template-columns:1fr 1fr;gap:24px 14px}.talk{grid-column:1/-1;grid-row:2}.chg figure img{border-radius:12px}.chg figcaption{font-size:15px;line-height:1.35}
+    h2{margin-top:72px}
+    summary{flex-wrap:wrap;gap:10px 14px;position:relative;padding-inline-end:38px}summary .chev{position:absolute;inset-inline-end:0;top:22px}summary>span{flex:1 1 0}summary em{flex-basis:100%;font-size:14.5px}
+    .chg{grid-template-columns:1fr 1fr;gap:24px 14px}.chg p{grid-column:1/-1}.chg figure img{border-radius:12px}.chg figcaption{font-size:15px;line-height:1.35}
     .tools li{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px 0}.tools b{grid-column:1;font-size:16.5px}.tools span{grid-column:1;font-size:15px;line-height:1.4}.tools a{grid-column:2;grid-row:1/3;min-height:44px;display:flex;align-items:center}
   }
-  @media (min-width:640px) and (max-width:999px){.duo{grid-template-columns:1fr 1fr;gap:24px}.chg{grid-template-columns:1fr 1fr}.talk{grid-column:1/-1;grid-row:2}}
+  @media (min-width:640px) and (max-width:999px){.duo2{grid-template-columns:1fr 1fr;gap:28px}.duo2.one{grid-template-columns:1fr}.chg{grid-template-columns:1fr 1fr}.chg p{grid-column:1/-1}.vers{grid-template-columns:repeat(3,1fr);gap:28px 20px}.vers li:last-child{grid-column:auto}}
   @media (min-width:1000px){
     .wrap{padding:0 clamp(40px,4vw,64px)}
     nav{padding:26px 0}.mnav{display:none}
@@ -123,26 +128,23 @@
     .stage video{position:absolute;inset-inline-start:0;bottom:0;width:36%;margin:0;box-shadow:0 0 0 10px var(--bg)}
     .stage .cap{position:absolute;inset-inline-start:calc(36% + 30px);inset-inline-end:0;bottom:22px;margin:0}
     h2{margin-top:130px;scroll-margin-top:32px}.sub{font-size:18px;margin-bottom:36px}
-    .feat{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:clamp(40px,6vw,96px);align-items:center;padding:clamp(36px,4vw,60px)}
+    .feat{display:grid;grid-template-columns:minmax(0,470px) 390px;justify-content:center;gap:clamp(48px,7vw,112px);align-items:center;padding:clamp(36px,4vw,60px)}
     .feat h3{font-size:clamp(56px,5.4vw,80px);gap:20px;margin-bottom:16px}.feat h3 img{width:68px;height:68px;border-radius:18px}
-    .feat .what{font-size:24px}.gr{font-size:clamp(34px,3.2vw,46px);gap:20px;margin-bottom:30px}
+    .feat .what{font-size:24px}.bars{height:112px;gap:6px}.barsc{margin-bottom:26px}
     .feat .month{display:none}
     .live{display:block;position:relative;width:390px;height:740px;border-radius:30px;overflow:hidden;border:1px solid #34344f;background:#07070f}
     .live iframe{width:100%;height:100%;border:0;display:block}
     .live img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:.3}
     .live .go{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;background:radial-gradient(circle at 50% 50%,rgba(7,7,15,.96) 0 30%,rgba(7,7,15,.35) 62%)}
     .live .go p{margin:0;color:#fff;font-size:17px;line-height:1.45;max-width:26ch}
-    .work{margin-top:110px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(36px,5vw,72px);align-items:center}
-    .work.flip{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.work.flip>:first-child{order:2}
-    .work>:first-child{margin:0}
-    h3{font-size:38px}
-    .work .what{font-size:19px}
-    .duo{grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px)}
-    .duo .work{display:block}.duo .work>:first-child{margin-bottom:24px}.tall{height:560px;display:flex;justify-content:center;align-items:flex-start;padding:44px 0 0}
-    .tall img{width:min(330px,78%);height:auto;border-radius:24px 24px 0 0;border:1px solid #34344f}
-    .solo{grid-template-columns:minmax(0,1fr)}
-    .chg{grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,3fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:36px}
-    .talk{grid-column:2;grid-row:1}
+    summary{padding:22px 0;gap:22px}summary>img{width:64px;height:64px}summary b{font-size:28px}summary span span{font-size:17.5px}
+    .in{padding:14px 0 56px;font-size:18px}
+    .folds:not(.plain) .in{padding-inline-start:86px}
+    .duo2{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,4vw,60px);align-items:center}.duo2.one{grid-template-columns:1fr}
+    .ph{height:560px;padding-top:40px}.ph img{width:330px}
+    .vers{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(24px,3vw,44px);margin-bottom:28px}
+    .vers div{min-height:clamp(170px,18.5vw,232px)}.vers li:last-child{grid-column:auto}.vers p{font-size:16.5px}
+    .chg{grid-template-columns:minmax(0,3.2fr) minmax(0,3.2fr) minmax(0,4fr);gap:clamp(28px,3.4vw,52px);align-items:center;margin-top:0}
     .tools li{grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;align-items:center;padding:14px 0}
     .contact{grid-template-columns:1fr auto;align-items:start}
     .contact .ctas{flex-direction:column;align-items:stretch}
@@ -159,54 +161,45 @@
 (function(){
 var GH='https://github.com/trypartylol-max/';
 var T={
-en:{dir:"ltr",nav:["Projects","How I build","Toolkit","Contact"],place:"Tel Aviv",open:"Open to junior AI / automation roles",
+en:{dir:"ltr",nav:["Projects","What I learned","How I build","Toolkit","Contact"],place:"Tel Aviv",open:"Open to junior AI / automation roles",
  h1:"I build my own apps <em>with AI.</em>",lead:"I'm David. In 2026 I went from zero to shipping real apps.",
  cv:"Download CV",cvf:"cv/David_Lerner_CV_EN.pdf",stage:"SHAAH, my habit tracker: one day going from C to S.",
  projT:"Projects",projS:"All of them are apps I use. The screens show sample data.",
  shaah:"Habit tracker that grades every day from F to S+.",tryHere:"Use it right here",hint:"Tap ✓ on Exercise and watch the C go up. It's the real app, nothing is saved.",full:"Try the demo",openApp:"Open the app",
  coach:"The phone watches you train and corrects you, out loud.",coachC:"The app's own example: it spots a banana back and says how to fix it.",
  net:"Checks my home network and warns me when something looks wrong.",netC:"Sample network: a new camera shows up with an unsafe port open.",
- coc:"Tells me what to cook before it goes bad.",esc:"What's left this month, one tap to log an expense, and all my apps.",
+ coc:"Runs my kitchen: what to use first, inventory, shopping list and recipe book.",esc:"What's left this month, one tap to log an expense, and all my apps.",
  cloud:"My own cloud on a 2011 MacBook Pro: photos, files and ad blocking for the whole house, 24/7.",
- chT:"How I build: one real change",chS:"SHAAH's Log screen, the morning of 25 December 2026. I direct, AI agents write the code.",
- bef:"Before: it opened on a form",aft:"After: the day's list comes first",
- ai:"AI agent, reviewing the app",me:"Me, translated from Spanish",
- say1:"Log opens badly. It shows an edit form, with Delete and Save, that nobody asked for. It should open on the day's list.",say2:"3 is fine as it is.",say3:"1 ok, 2 ok, 4 ok, 5 ok. Publish.",
- res:"<b>20 minutes later it was merged.</b> 9 files changed, 332 unit tests passed.",pr:"See the change on GitHub",
+ leT:"What I learned directing AI",leS:"Seven months on SHAAH. The dates and the test counts come from its history on GitHub.",lesson:"What I learned:",proof:"See it on GitHub",le:[["May to September", "I asked for a whole file", "Almost every change was a new file that I uploaded by hand.", "0 tests", "More than 200 uploads, one on top of the other. The only way to know if something broke was to use the app.", "ask for one change at a time, so I can tell what caused what."], ["October", "I asked for one change, with a test", "First pull request on the 16th, first tests on the 19th.", "over 350 tests", "I stopped describing only what I wanted and started describing how we would know it works.", "a clear request includes the check."], ["9 and 10 November", "I wrote the rules down", "A guide that every agent reads before touching the code.", "over 600 tests", "It says what they can't touch, the path from local to test data to live, and that nothing goes live until I say so.", "an agent starts from zero each time. If a decision isn't written, it gets lost."], ["15 November", "I turned a mistake into a rule", "For four days I published design changes without running the browser tests.", "314 browser tests, green again", "20 tests were failing. A full review on the 15th found them and they were fixed that same day. The guide now says to run the tests for the area you touch before publishing.", "going fast only works if something is watching."], ["December", "I direct, agents split the work", "A coordinator agent decides whether a task needs more agents. I review and choose.", "7 apps, each its own project", "Changes to the main version only go in through a reviewed request. When an agent brings five proposals, I can take four and leave one as it was.", "my job is to set the goal, choose, and know when to say no."]],
+ chT:"How I build",chS:"Four real examples. Open the one you like.",x1:["One button, six versions", "I redid SHAAH's Work card from 25 to 29 October until one tap was enough."],x2:["From the first version to today", "Seven months of SHAAH, side by side."],x3:["Icons that looked alike", "Three circles on black became one color and one shape per app."],x4:["A screen that opened wrong", "SHAAH's Log showed a form nobody asked for."],v:["Bars, labels and a separate button", "As pills, the third one no longer fits", "Three big blocks, a lot of weight", "Back to bars, with one clear button", "The week's total joins in", "The whole card is the button. Each goal draws one side of the triangle."],may:"26 May 2026, the first version",now:"25 December 2026",res:"More than 780 commits on 67 different days. I decide what stays and what goes; AI agents help me write the code.",pr:"Notes on the triangle, on GitHub",bef:"Before",aft:"After",icP:"I use these apps side by side, so I should find each one without reading. SHAAH kept its icon; the rest changed around it.",logP:"Now the day's list comes first and the form opens when you tap an activity. 9 files changed, 332 unit tests passed.",pr2:"See the change on GitHub",bars:"A sample month: the taller the bar, the better the day.",cocC:"The home screen puts what expires first at the top, with a recipe that uses it.",escC:"I open it to see how much I can spend today and what's coming up.",tools:"10 tools, with links",
  toolT:"Toolkit",toolS:"Each one with the place where I used it.",see:"See it",
  conT:"Let's talk",conP:"If you're hiring for AI, automation or solutions roles, or want to know how something here was built, write to me.",mail:"Email me",loc:"Tel Aviv, Israel. English, Hebrew, Spanish",upd:"Last updated: December 2026",
  ck:["Allow Google Analytics?","Yes","No","Counts visits. Nothing is stored unless you accept."]},
-es:{dir:"ltr",nav:["Proyectos","Cómo construyo","Herramientas","Contacto"],place:"Tel Aviv",open:"Busco roles junior de IA / automatización",
+es:{dir:"ltr",nav:["Proyectos","Lo que aprendí","Cómo construyo","Herramientas","Contacto"],place:"Tel Aviv",open:"Busco roles junior de IA / automatización",
  h1:"Construyo mis propias apps <em>con IA.</em>",lead:"Soy David. En 2026 pasé de cero a publicar apps de verdad.",
  cv:"Descargar CV (inglés)",cvf:"cv/David_Lerner_CV_EN.pdf",stage:"SHAAH, mi tracker de hábitos: un día que sube de C a S.",
  projT:"Proyectos",projS:"Son apps que uso. Las pantallas muestran datos de ejemplo.",
  shaah:"Tracker de hábitos que le pone nota a cada día, de F a S+.",tryHere:"Úsala aquí mismo",hint:"Toca ✓ en Exercise y mira cómo sube la C. Es la app real y no se guarda nada.",full:"Probar la demo",openApp:"Abrir la app",
  coach:"El celular te mira entrenar y te corrige en voz alta.",coachC:"El ejemplo de la propia app: detecta la espalda en banana y dice cómo corregirla.",
  net:"Revisa la red de mi casa y me avisa si algo se ve mal.",netC:"Red de ejemplo: aparece una cámara nueva con un puerto inseguro abierto.",
- coc:"Me dice qué cocinar antes de que se dañe.",esc:"Lo que queda del mes, un toque para anotar un gasto y todas mis apps.",
+ coc:"Maneja mi cocina: qué usar primero, inventario, lista de compras y recetario.",esc:"Lo que queda del mes, un toque para anotar un gasto y todas mis apps.",
  cloud:"Mi propia nube en un MacBook Pro 2011: fotos, archivos y bloqueo de anuncios para toda la casa, 24/7.",
- chT:"Cómo construyo: un cambio real",chS:"La pantalla Log de SHAAH, la mañana del 25 de diciembre de 2026. Yo dirijo; los agentes de IA escriben el código.",
- bef:"Antes: abría con un formulario",aft:"Después: primero la lista del día",
- ai:"Agente de IA, revisando la app",me:"Yo",
- say1:"Log abre mal. Muestra un formulario, con Delete y Save, que nadie pidió. Debería abrir con la lista del día.",say2:"El 3 está bien así.",say3:"1 ok, 2 ok, 4 ok, 5 ok. Publica.",
- res:"<b>20 minutos después ya estaba integrado.</b> 9 archivos cambiados, 332 pruebas unitarias en verde.",pr:"Ver el cambio en GitHub",
+ leT:"Lo que aprendí dirigiendo IA",leS:"Siete meses con SHAAH. Las fechas y el número de pruebas salen de su historial en GitHub.",lesson:"Lo que aprendí:",proof:"Verlo en GitHub",le:[["De mayo a septiembre", "Pedía un archivo entero", "Casi cada cambio era un archivo nuevo que subía a mano.", "0 pruebas", "Más de 200 subidas, una encima de la otra. La única forma de saber si algo se había roto era usar la app.", "pedir un cambio a la vez, para saber qué causó qué."], ["Octubre", "Pedía un cambio, con su prueba", "Primer pull request el día 16, primeras pruebas el 19.", "más de 350 pruebas", "Dejé de describir solo lo que quería y empecé a describir cómo sabríamos que funciona.", "un pedido claro incluye cómo comprobarlo."], ["9 y 10 de noviembre", "Escribí las reglas", "Una guía que cada agente lee antes de tocar el código.", "más de 600 pruebas", "Dice qué no pueden tocar, el camino de local a datos de prueba y a producción, y que nada se publica hasta que yo lo diga.", "un agente empieza de cero cada vez. Si una decisión no está escrita, se pierde."], ["15 de noviembre", "Convertí un error en regla", "Durante cuatro días publiqué cambios de diseño sin correr las pruebas de navegador.", "314 pruebas de navegador, otra vez en verde", "Había 20 pruebas fallando. Una revisión completa el día 15 las encontró y se arreglaron ese mismo día. Ahora la guía dice que se corren las pruebas de la zona que tocas antes de publicar.", "ir rápido solo funciona si algo está vigilando."], ["Diciembre", "Yo dirijo, los agentes se reparten el trabajo", "Un agente coordinador decide si una tarea necesita más agentes. Yo reviso y elijo.", "7 apps, cada una con su proyecto", "A la versión principal solo se entra con una solicitud revisada. Si un agente trae cinco propuestas, puedo tomar cuatro y dejar una como estaba.", "mi trabajo es poner el objetivo, elegir y saber cuándo decir que no."]],
+ chT:"Cómo construyo",chS:"Cuatro ejemplos reales. Abre el que quieras.",x1:["Un botón, seis versiones", "Rehíce la tarjeta Work de SHAAH del 25 al 29 de octubre hasta que bastó un toque."],x2:["De la primera versión a hoy", "Siete meses de SHAAH, lado a lado."],x3:["Iconos que se parecían", "Tres círculos sobre negro pasaron a ser un color y una forma por app."],x4:["Una pantalla que abría mal", "El Log de SHAAH mostraba un formulario que nadie pidió."],v:["Barras, etiquetas y un botón aparte", "En pastillas, la tercera ya no cabe", "Tres bloques grandes, mucho peso", "De vuelta a las barras, con un botón claro", "Se suma el total de la semana", "Toda la tarjeta es el botón. Cada meta dibuja un lado del triángulo."],may:"26 de mayo de 2026, la primera versión",now:"25 de diciembre de 2026",res:"Más de 780 cambios guardados en 67 días distintos. Yo decido qué se queda y qué se va; los agentes de IA me ayudan a escribir el código.",pr:"Notas del triángulo, en GitHub",bef:"Antes",aft:"Después",icP:"Uso estas apps una al lado de la otra, así que quiero encontrar cada una sin leer. SHAAH conservó su icono; las demás cambiaron a su alrededor.",logP:"Ahora sale primero la lista del día y el formulario se abre al tocar una actividad. 9 archivos cambiados, 332 pruebas unitarias en verde.",pr2:"Ver el cambio en GitHub",bars:"Un mes de ejemplo: cuanto más alta la barra, mejor el día.",cocC:"La pantalla de inicio pone arriba lo que vence primero, con una receta que lo usa.",escC:"La abro para ver cuánto puedo gastar hoy y qué viene en los próximos días.",tools:"10 herramientas, con enlaces",
  toolT:"Herramientas",toolS:"Cada una con el lugar donde la usé.",see:"Ver",
  conT:"Hablemos",conP:"Si buscas a alguien para IA, automatización o soluciones, o quieres saber cómo construí algo de aquí, escríbeme.",mail:"Escríbeme",loc:"Tel Aviv, Israel. Inglés, hebreo, español",upd:"Actualizado: diciembre 2026",
  ck:["¿Permitir Google Analytics?","Sí","No","Cuenta visitas. No se guarda nada a menos que aceptes."]},
-he:{dir:"rtl",nav:["פרויקטים","איך אני בונה","כלים","יצירת קשר"],place:"תל אביב",open:"מחפש תפקיד ג׳וניור ב־AI / אוטומציה",
+he:{dir:"rtl",nav:["פרויקטים","מה למדתי","איך אני בונה","כלים","יצירת קשר"],place:"תל אביב",open:"מחפש תפקיד ג׳וניור ב־AI / אוטומציה",
  h1:"אני בונה אפליקציות משלי <em>עם AI.</em>",lead:"אני דויד. ב־2026 עברתי מאפס לאפליקציות אמיתיות באוויר.",
  cv:"הורדת קורות חיים",cvf:"cv/David_Lerner_CV_HE.pdf",stage:"SHAAH, אפליקציית ההרגלים שלי: יום אחד שעולה מ־C ל־S.",
  projT:"פרויקטים",projS:"אלה אפליקציות שאני משתמש בהן. במסכים מוצגים נתונים לדוגמה.",
  shaah:"אפליקציית הרגלים שנותנת ציון לכל יום, מ־F עד S+.",tryHere:"לנסות כאן",hint:"לחצו על ✓ ב־Exercise וראו איך הציון עולה. זו האפליקציה האמיתית, ושום דבר לא נשמר.",full:"לנסות את הדמו",openApp:"לפתיחת האפליקציה",
  coach:"הטלפון צופה בך מתאמן ומתקן אותך בקול.",coachC:"הדוגמה של האפליקציה עצמה: היא מזהה גב קשתי ואומרת איך לתקן.",
  net:"בודק את הרשת הביתית ומתריע כשמשהו נראה לא תקין.",netC:"רשת לדוגמה: מופיעה מצלמה חדשה עם פורט לא בטוח פתוח.",
- coc:"אומר לי מה לבשל לפני שזה מתקלקל.",esc:"מה נשאר החודש, רישום הוצאה בנגיעה, וכל האפליקציות שלי.",
+ coc:"מנהל לי את המטבח: מה להשתמש קודם, מלאי, רשימת קניות וספר מתכונים.",esc:"מה נשאר החודש, רישום הוצאה בנגיעה, וכל האפליקציות שלי.",
  cloud:"ענן פרטי על מקבוק פרו 2011: תמונות, קבצים וחסימת פרסומות לכל הבית, 24/7.",
- chT:"איך אני בונה: שינוי אחד אמיתי",chS:"מסך ה־Log של SHAAH, בוקר 25 בדצמבר 2026. אני מכוון, וסוכני AI כותבים את הקוד.",
- bef:"לפני: נפתח עם טופס",aft:"אחרי: קודם הרשימה של היום",
- ai:"סוכן AI, בודק את האפליקציה",me:"אני, בתרגום מספרדית",
- say1:"המסך Log נפתח לא טוב. מופיע טופס עריכה, עם Delete ו־Save, שאף אחד לא ביקש. הוא צריך להיפתח עם הרשימה של היום.",say2:"3 בסדר כמו שהוא.",say3:"1 אוקיי, 2 אוקיי, 4 אוקיי, 5 אוקיי. לפרסם.",
- res:"<b>אחרי 20 דקות השינוי כבר מוזג.</b> 9 קבצים השתנו, 332 בדיקות יחידה עברו.",pr:"לצפייה בשינוי ב־GitHub",
+ leT:"מה למדתי מלהוביל AI",leS:"שבעה חודשים עם SHAAH. התאריכים ומספר הבדיקות לקוחים מההיסטוריה שלה ב־GitHub.",lesson:"מה למדתי:",proof:"לצפייה ב־GitHub",le:[["ממאי עד ספטמבר", "ביקשתי קובץ שלם", "כמעט כל שינוי היה קובץ חדש שהעליתי ידנית.", "0 בדיקות", "יותר מ־200 העלאות, אחת על השנייה. הדרך היחידה לדעת אם משהו נשבר הייתה להשתמש באפליקציה.", "לבקש שינוי אחד בכל פעם, כדי לדעת מה גרם למה."], ["אוקטובר", "ביקשתי שינוי אחד, עם בדיקה", "ה־pull request הראשון ב־16 בחודש, הבדיקות הראשונות ב־19.", "יותר מ־350 בדיקות", "הפסקתי לתאר רק מה אני רוצה והתחלתי לתאר איך נדע שזה עובד.", "בקשה ברורה כוללת גם את הדרך לבדוק אותה."], ["9 ו־10 בנובמבר", "כתבתי את הכללים", "מדריך שכל סוכן קורא לפני שהוא נוגע בקוד.", "יותר מ־600 בדיקות", "כתוב בו במה אסור לגעת, המסלול מהמחשב שלי לנתוני בדיקה ואז לאוויר, ושום דבר לא עולה עד שאני אומר.", "סוכן מתחיל כל פעם מאפס. החלטה שלא נכתבה הולכת לאיבוד."], ["15 בנובמבר", "הפכתי טעות לכלל", "במשך ארבעה ימים פרסמתי שינויי עיצוב בלי להריץ את בדיקות הדפדפן.", "314 בדיקות דפדפן, שוב תקינות", "20 בדיקות נכשלו. סקירה מלאה ב־15 בחודש מצאה אותן והן תוקנו עוד באותו יום. עכשיו כתוב במדריך להריץ את הבדיקות של האזור שנגעת בו לפני פרסום.", "מהירות עובדת רק אם משהו שומר."], ["דצמבר", "אני מכוון, הסוכנים מתחלקים בעבודה", "סוכן מתאם מחליט אם משימה צריכה עוד סוכנים. אני בודק ובוחר.", "7 אפליקציות, לכל אחת פרויקט משלה", "לגרסה הראשית נכנסים רק דרך בקשה שנבדקה. כשסוכן מביא חמש הצעות, אני יכול לקחת ארבע ולהשאיר אחת כמו שהייתה.", "העבודה שלי היא לקבוע מטרה, לבחור ולדעת מתי להגיד לא."]],
+ chT:"איך אני בונה",chS:"ארבע דוגמאות אמיתיות. פתחו את מה שמעניין אתכם.",x1:["כפתור אחד, שש גרסאות", "בניתי מחדש את כרטיס ה־Work של SHAAH בין 25 ל־29 באוקטובר, עד שהספיקה נגיעה אחת."],x2:["מהגרסה הראשונה ועד היום", "שבעה חודשים של SHAAH, זה לצד זה."],x3:["אייקונים שנראו אותו דבר", "שלושה עיגולים על שחור הפכו לצבע אחד וצורה אחת לכל אפליקציה."],x4:["מסך שנפתח לא נכון", "ה־Log של SHAAH הציג טופס שאף אחד לא ביקש."],v:["פסים, תוויות וכפתור נפרד", "כתגיות, השלישית כבר לא נכנסת", "שלושה בלוקים גדולים, הרבה משקל", "חזרה לפסים, עם כפתור אחד ברור", "נוסף הסכום השבועי", "כל הכרטיס הוא הכפתור. כל יעד מצייר צלע במשולש."],may:"26 במאי 2026, הגרסה הראשונה",now:"25 בדצמבר 2026",res:"יותר מ־780 שינויים שמורים ב־67 ימים שונים. אני מחליט מה נשאר ומה יורד; סוכני AI עוזרים לי לכתוב את הקוד.",pr:"הערות על המשולש ב־GitHub",bef:"לפני",aft:"אחרי",icP:"אני משתמש באפליקציות האלה זו לצד זו, ורוצה למצוא כל אחת בלי לקרוא. SHAAH שמרה על האייקון שלה, והשאר השתנו סביבה.",logP:"עכשיו קודם מופיעה הרשימה של היום, והטופס נפתח בלחיצה על פעילות. 9 קבצים השתנו, 332 בדיקות יחידה עברו.",pr2:"לצפייה בשינוי ב־GitHub",bars:"חודש לדוגמה: ככל שהעמודה גבוהה יותר, היום היה טוב יותר.",cocC:"מסך הבית מציג למעלה את מה שפג תוקפו קודם, עם מתכון שמשתמש בו.",escC:"אני פותח אותה כדי לראות כמה אפשר להוציא היום ומה צפוי בימים הקרובים.",tools:"10 כלים, עם קישורים",
  toolT:"כלים",toolS:"כל אחד עם המקום שבו השתמשתי בו.",see:"לצפייה",
  conT:"בואו נדבר",conP:"אם אתם מגייסים לתפקידי AI, אוטומציה או פתרונות, או רוצים לדעת איך בניתי משהו כאן, כתבו לי.",mail:"שלחו מייל",loc:"תל אביב. אנגלית, עברית, ספרדית",upd:"עודכן: דצמבר 2026",
  ck:["לאפשר Google Analytics?","כן","לא","סופר ביקורים. שום דבר לא נשמר אם לא תאשרו."]}
@@ -224,25 +217,41 @@ var G=[
 ["DNS, GitHub Pages",{en:"How shaah.dafhq.com reaches the app",es:"Cómo shaah.dafhq.com llega a la app",he:"איך shaah.dafhq.com מגיע לאפליקציה"},"shaah-web"],
 ["Python, nmap, Linux",{en:"netaudit and the home server behind it",es:"netaudit y el servidor de casa donde corre",he:"netaudit והשרת הביתי שמריץ אותו"},"#netaudit"]
 ];
+var LK=['','shaah/tree/main/tests','shaah/blob/main/CLAUDE.md','shaah/pull/104','shaah/pull/181'];
 function vid(src,poster,w,h,label){return '<video src="'+src+'" poster="'+poster+'" autoplay muted loop playsinline preload="metadata" width="'+w+'" height="'+h+'" aria-label="'+label+'"></video>'}
-function work(id,media,name,what,cap,stack,extra,cls){return '<article class="work '+(cls||'')+'"'+(id?' id="'+id+'"':'')+'>'+media+'<div><h3>'+name+'</h3><p class="what">'+what+'</p>'+(cap?'<p class="cap" style="margin:0 0 14px">'+cap+'</p>':'')+'<p class="stack"><bdi>'+stack+'</bdi></p>'+(extra||'')+'</div></article>'}
+function chips(x){return '<ul class="stack">'+x.split(', ').map(function(i){return '<li><bdi>'+i+'</bdi></li>'}).join('')+'</ul>'}
+// Los 24 días de ejemplo del calendario: alto = puntaje, color = nota.
+var DAYS=[98,77,63,66,83,38,21,94,108,118,83,87,87,103,110,95,73,107,80,92,103,83,101,45];
+function bars(cap){var c=function(v){return v>=115?'#FFF1A8':v>=100?'#FFD700':v>=85?'#4ade80':v>=60?'#60a5fa':v>=30?'#f59e0b':'#f97316'};return '<div class="bars" dir="ltr" aria-hidden="true">'+DAYS.map(function(v){return '<i style="height:'+Math.round(v/1.18)+'%;background:'+c(v)+'"></i>'}).join('')+'</div><p class="cap barsc">'+cap+'</p>'}
+function fold(id,head,body,open){return '<details class="fold"'+(id?' id="'+id+'"':'')+(open?' open':'')+'><summary>'+head+'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in">'+body+'</div></details>'}
+function app(id,ic,media,name,what,cap,stack,extra){return fold(id,'<img src="img/apps/'+ic+'.svg" alt="" width="56" height="56"><span><b>'+name+'</b><span>'+what+'</span></span>','<div class="duo2'+(media?'':' one')+'">'+media+'<div>'+(cap?'<p>'+cap+'</p>':'')+chips(stack)+(extra||'')+'</div></div>')}
+function fig(src,w,h,c){return '<figure><img src="img/'+src+'.jpg" alt="" loading="lazy" width="'+w+'" height="'+h+'"><figcaption>'+c+'</figcaption></figure>'}
 function render(l){
  var t=T[l],h=document.documentElement;h.lang=l;h.dir=t.dir;
- var ids=['projects','build','toolkit','contact'],links=t.nav.map(function(n,i){return '<a href="#'+ids[i]+'">'+n+'</a>'});
+ var ids=['projects','learn','build','toolkit','contact'],links=t.nav.map(function(n,i){return '<a href="#'+ids[i]+'">'+n+'</a>'});
  var o='<nav><div class="brand">DAF<span>·</span>HQ</div><div class="navr"><div class="links">'+links.join('')+'</div><div class="lang">'+['en','he','es'].map(function(k){return '<button data-k="'+k+'" class="'+(k===l?'on':'')+'" aria-pressed="'+(k===l)+'">'+({en:'EN',he:'עב',es:'ES'})[k]+'</button>'}).join('')+'</div></div></nav>';
- o+='<div class="mnav">'+[0,2,3].map(function(i){return links[i]}).join('')+'</div>';
- o+='<header><div><div class="me"><img src="img/david.jpg" alt="David Lerner" width="320" height="320"><p>'+t.place+'<br><span class="open">'+t.open+'</span></p></div><h1>'+t.h1+'</h1><p class="lead">'+t.lead+'</p><div class="ctas"><a class="btn pri" href="'+t.cvf+'" download>'+t.cv+'</a><a class="btn sec" href="#contact">'+t.nav[3]+'</a><a class="ghl" href="https://github.com/trypartylol-max" rel="noopener">GitHub</a></div></div>'+
+ o+='<div class="mnav">'+[0,1,4].map(function(i){return links[i]}).join('')+'</div>';
+ o+='<header><div><div class="me"><img src="img/david.jpg" alt="David Lerner" width="320" height="320"><p>'+t.place+'<br><span class="open">'+t.open+'</span></p></div><h1>'+t.h1+'</h1><p class="lead">'+t.lead+'</p><div class="ctas"><a class="btn pri" href="'+t.cvf+'" download>'+t.cv+'</a><a class="btn sec" href="#contact">'+t.nav[4]+'</a><a class="ghl" href="https://github.com/trypartylol-max" rel="noopener">GitHub</a></div></div>'+
   '<figure class="stage"><img class="pc" src="img/shaah-month.jpg" alt="" width="1892" height="914">'+vid('media/shaah-reel.mp4','img/shaah-reel.jpg',720,1280,'SHAAH')+'<figcaption class="cap">'+t.stage+'</figcaption></figure></header>';
  o+='<h2 id="projects">'+t.projT+'</h2><p class="sub">'+t.projS+'</p>';
- o+='<article class="feat"><div><h3><img src="img/shaah-icon.png" alt="" width="68" height="68">SHAAH</h3><p class="what">'+t.shaah+'</p><div class="gr" dir="ltr" aria-hidden="true">'+[['F','#ef4444'],['D','#f97316'],['C','#f59e0b'],['B','#60a5fa'],['A','#4ade80'],['S','#FFD700'],['S+','#FFF1A8']].map(function(x){return '<span style="color:'+x[1]+'">'+x[0]+'</span>'}).join('')+'</div><p class="stack"><bdi>PWA, Supabase, Google OAuth, Android</bdi></p><div class="ctas"><a class="btn pri" href="https://shaah.dafhq.com/demo">'+t.full+'</a><a class="btn sec" href="https://shaah.dafhq.com">'+t.openApp+'</a></div><img class="month" src="img/shaah-month.jpg" alt="" loading="lazy" width="1892" height="914"></div>'+
+ o+='<article class="feat"><div><h3><img src="img/shaah-icon.png" alt="" width="68" height="68">SHAAH</h3><p class="what">'+t.shaah+'</p>'+bars(t.bars)+''+chips('PWA, Supabase, Google OAuth, Android')+'<div class="ctas"><a class="btn pri" href="https://shaah.dafhq.com/demo">'+t.full+'</a><a class="btn sec" href="https://shaah.dafhq.com">'+t.openApp+'</a></div><img class="month" src="img/shaah-month.jpg" alt="" loading="lazy" width="1892" height="914"></div>'+
   '<div class="live" id="live"><img src="img/shaah-today.jpg" alt="" loading="lazy" width="780" height="1480"><div class="go"><button class="btn pri" id="go">'+t.tryHere+'</button><p>'+t.hint+'</p></div></div></article>';
- o+=work('','<div class="shot">'+vid('media/coach-clip.mp4','img/coach-clip.jpg',1028,488,'Coach')+'</div>','Coach',t.coach,t.coachC,'MediaPipe Pose, computer vision, voice','<a class="btn sec" href="https://trypartylol-max.github.io/coach/">'+t.openApp+'</a>');
- o+=work('netaudit','<div class="shot"><img src="img/netaudit-app.jpg" alt="" loading="lazy" width="1470" height="1110"></div>','netaudit',t.net,t.netC,'Python, nmap, Shodan, Telegram bot','','flip');
- o+='<div class="duo">'+work('','<div class="shot tall"><img src="img/cocina-app.jpg" alt="" loading="lazy" width="804" height="1748"></div>','Cocina',t.coc,'','Google Apps Script, Sheets, Siri')+work('','<div class="shot tall"><img src="img/escritorio-app.jpg" alt="" loading="lazy" width="804" height="1748"></div>','Escritorio',t.esc,'','Web app, Google Calendar')+'</div>';
- o+='<article class="work solo"><div><h3>homecloud</h3><p class="what">'+t.cloud+'</p><p class="stack"><bdi>Ubuntu Server, Tailscale, Immich, Nextcloud, Pi-hole</bdi></p></div></article>';
- o+='<h2 id="build">'+t.chT+'</h2><p class="sub">'+t.chS+'</p><div class="chg"><figure><img src="img/log-before.jpg" alt="" loading="lazy" width="804" height="1520"><figcaption>'+t.bef+'</figcaption></figure><div class="talk"><p class="who">'+t.ai+'</p><p class="say">'+t.say1+'</p><p class="who dav">'+t.me+'</p><p class="say dav">'+t.say2+'</p><p class="say dav">'+t.say3+'</p><p class="res">'+t.res+' <a href="'+GH+'shaah/pull/181" rel="noopener">'+t.pr+'</a></p></div><figure><img src="img/log-after.jpg" alt="" loading="lazy" width="804" height="1520"><figcaption>'+t.aft+'</figcaption></figure></div>';
- o+='<h2 id="toolkit">'+t.toolT+'</h2><p class="sub">'+t.toolS+'</p><ul class="tools">'+G.map(function(g){return '<li><b><bdi>'+g[0]+'</bdi></b><span>'+g[1][l]+'</span><a href="'+(g[2][0]==='#'?g[2]:GH+g[2])+'" rel="noopener" aria-label="'+t.see+': '+g[0]+'">'+t.see+'</a></li>'}).join('')+'</ul>';
- o+='<h2 id="contact">'+t.conT+'</h2><div class="contact"><div><p>'+t.conP+'</p><ul class="cl"><li><a href="mailto:hello.shaah.app@gmail.com">hello.shaah.app@gmail.com</a></li><li><a href="https://www.linkedin.com/in/david-lerner-ai/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/trypartylol-max" rel="noopener">github.com/trypartylol-max</a></li><li>'+t.loc+'</li></ul></div><div class="ctas"><a class="btn pri" href="mailto:hello.shaah.app@gmail.com">'+t.mail+'</a><a class="btn sec" href="'+t.cvf+'" download>'+t.cv+'</a></div></div>';
+ var en=l==='es'?'':'-en';
+ o+='<div class="folds">'+app('coach','coach','<div class="shot">'+vid('media/coach-clip.mp4','img/coach-clip.jpg',1028,488,'Coach')+'</div>','Coach',t.coach,t.coachC,'MediaPipe Pose, Computer vision, Voice','<a class="btn sec" href="https://trypartylol-max.github.io/coach/">'+t.openApp+'</a>')+
+  app('netaudit','netaudit','<div class="shot"><img src="img/netaudit-app'+en+'.jpg" alt="" loading="lazy" width="1470" height="1110"></div>','netaudit',t.net,t.netC,'Python, nmap, Shodan, Telegram bot')+
+  app('cocina','cocina','<div class="shot ph"><img src="img/cocina-app'+en+'.jpg" alt="" loading="lazy" width="804" height="1748"></div>','Cocina',t.coc,t.cocC,'Google Apps Script, Google Sheets, Siri')+
+  app('escritorio','escritorio','<div class="shot ph"><img src="img/escritorio-app'+en+'.jpg" alt="" loading="lazy" width="804" height="1748"></div>','Escritorio',t.esc,t.escC,'Web app, Google Calendar')+
+  app('homecloud','homecloud','','homecloud',t.cloud,'','Ubuntu Server, Tailscale, Immich, Nextcloud, Pi-hole')+'</div>';
+var H=[[1038,576],[1026,579],[1026,485],[1026,534],[1020,510],[1158,426]];
+ var hd=function(x){return '<span><b>'+x[0]+'</b><span>'+x[1]+'</span></span>'};
+ o+='<h2 id="learn">'+t.leT+'</h2><p class="sub">'+t.leS+'</p><div class="folds plain">'+t.le.map(function(x,i){return fold('','<span><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></span><em>'+x[3]+'</em>','<div class="les"><p>'+x[4]+'</p><p><b>'+t.lesson+'</b> '+x[5]+'</p>'+(LK[i]?'<a href="'+GH+LK[i]+'" rel="noopener">'+t.proof+'</a>':'')+'</div>')}).join('')+'</div>';
+ o+='<h2 id="build">'+t.chT+'</h2><p class="sub">'+t.chS+'</p><div class="folds plain">'+
+  fold('',hd(t.x1),'<ol class="vers">'+t.v.map(function(c,i){return '<li><div><img src="img/work-'+(i+1)+'.jpg" alt="" loading="lazy" width="'+H[i][0]+'" height="'+H[i][1]+'"></div><p><b>'+(i+1)+'</b>'+c+'</p></li>'}).join('')+'</ol><p><a href="'+GH+'shaah/blob/main/docs/WORK_GEOMETRY_2026-10-27.md" rel="noopener">'+t.pr+'</a></p>')+
+  fold('',hd(t.x2),'<div class="chg">'+fig('shaah-may',804,1004,t.may)+fig('shaah-now',804,1004,t.now)+'<p>'+t.res+'</p></div>')+
+  fold('',hd(t.x3),'<div class="chg">'+fig('icons-before',804,560,t.bef)+fig('icons-after',804,560,t.aft)+'<p>'+t.icP+'</p></div>')+
+  fold('',hd(t.x4),'<div class="chg">'+fig('log-before',804,1520,t.bef)+fig('log-after',804,1520,t.aft)+'<p>'+t.logP+' <a href="'+GH+'shaah/pull/181" rel="noopener">'+t.pr2+'</a></p></div>')+'</div>';
+ o+='<h2 id="toolkit">'+t.toolT+'</h2><p class="sub">'+t.toolS+'</p><div class="folds plain">'+fold('tools',hd([t.tools,'Claude Code, Playwright, Supabase, MediaPipe, Python…']),'<ul class="tools">'+G.map(function(g){return '<li><b><bdi>'+g[0]+'</bdi></b><span>'+g[1][l]+'</span><a href="'+(g[2][0]==='#'?g[2]:GH+g[2])+'" rel="noopener" aria-label="'+t.see+': '+g[0]+'">'+t.see+'</a></li>'}).join('')+'</ul>')+'</div>';
+ o+='<h2 id="contact">'+t.conT+'</h2><div class="contact"><div><p>'+t.conP+'</p><ul class="cl"><li><a href="mailto:hello.shaah.app@gmail.com">hello.shaah.app@gmail.com</a></li><li><a href="https://github.com/trypartylol-max" rel="noopener">github.com/trypartylol-max</a></li><li>'+t.loc+'</li></ul></div><div class="ctas"><a class="btn pri" href="mailto:hello.shaah.app@gmail.com">'+t.mail+'</a><a class="btn sec" href="https://www.linkedin.com/in/david-lerner-ai/" rel="noopener">LinkedIn</a><a class="btn sec" href="'+t.cvf+'" download>'+t.cv+'</a></div></div>';
  var cs=null;try{cs=localStorage.getItem('consent')}catch(e){}
  if(!cs)o+='<div id="consent" role="dialog" aria-label="'+t.ck[0]+'"><p title="'+t.ck[3]+'">'+t.ck[0]+'</p><div class="ctas"><button class="btn pri" data-c="granted">'+t.ck[1]+'</button><button class="btn sec" data-c="denied">'+t.ck[2]+'</button></div></div>';
  o+='<footer><span>© 2026 DAF HQ, David Apps Factory</span><span>'+t.upd+'</span></footer>';
@@ -253,6 +262,7 @@ function render(l){
  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  each('video',function(v){if(calm){v.removeAttribute('autoplay');v.pause();v.controls=true;return}if(window.IntersectionObserver)new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()},{threshold:.2}).observe(v)});
  each('#consent button',function(b){b.onclick=function(){var v=b.dataset.c;try{localStorage.setItem('consent',v)}catch(e){}if(v==='granted'){gtag('consent','update',{analytics_storage:'granted'})}var el=document.getElementById('consent');if(el)el.remove()}});
+ var opn=function(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView()}};opn();window.onhashchange=opn;
  each('.lang button',function(b){b.onclick=function(){try{localStorage.setItem('lang',b.dataset.k)}catch(e){}render(b.dataset.k)}});
 }
 var l='en';try{l=localStorage.getItem('lang')||l}catch(e){}

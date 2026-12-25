@@ -55,8 +55,12 @@
   .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:15px}
   .btn.pri{background:var(--accent);color:#07070f}
   .btn.sec{border:1px solid var(--line);color:#fff}
-  .pill{display:inline-block;margin-top:18px;padding:5px 12px;border-radius:99px;border:1px solid rgba(34,227,106,.35);color:var(--accent);font-size:13px}
-  h2{color:#fff;font-size:24px;margin:70px 0 6px}
+  .pill{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:99px;border:1px solid rgba(34,227,106,.35);color:var(--accent);font-size:13px}
+  .btn.pri2{border:1px solid var(--accent);color:var(--accent)}
+  .btn.demo{margin-top:14px}
+  .ghl{align-self:center;padding:11px 8px;color:var(--muted);font-size:14px}.ghl:hover{color:#fff}
+  .mnav{display:none}
+  h2{scroll-margin-top:20px;color:#fff;font-size:24px;margin:70px 0 6px}
   .sub{color:var(--muted);margin:0 0 22px;max-width:640px}
   /* projects */
   .proj{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -77,6 +81,7 @@
   /* toolkit */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card summary{list-style:none;cursor:pointer}.card summary::-webkit-details-marker{display:none}
   .card h3{margin:0 0 4px;color:#fff;font-size:16px;display:flex;align-items:center;gap:8px}
   .card .why{color:var(--muted);font-size:13.5px;margin:0 0 10px}
   .card dl{margin:0}
@@ -95,9 +100,12 @@
   .stat b{display:block;color:#fff;font-size:24px;line-height:1.1}
   .stat span{color:var(--muted);font-size:13px}
   .p .shot video{display:block;width:132px;height:auto}
-  #consent{position:fixed;inset:auto 16px 16px 16px;max-width:560px;margin:0 auto;z-index:9;background:#12121f;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.5);font-size:14px}
-  #consent p{margin:0 0 12px}
-  #consent .ctas .btn{padding:8px 14px;font-size:14px;cursor:pointer;border:0;font-family:inherit}
+  #consent{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;max-width:400px;margin:0 auto;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#12121f;border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);font-size:14px}
+  [dir=rtl] #consent{padding:6px 14px 6px 6px}
+  #consent p{margin:0}
+  #consent .ctas{flex-wrap:nowrap;gap:6px}
+  #consent .ctas .btn{min-width:48px;min-height:44px;justify-content:center;padding:0 12px;font-size:14px;cursor:pointer;border:0;font-family:inherit}
+  #consent .btn.sec{background:none}
   footer{margin:54px 0 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   @media (max-width:760px){
     .proj{grid-template-columns:1fr}
@@ -105,6 +113,18 @@
     .p .shot{flex:none;align-self:stretch;max-height:300px}
     .p .shot img,.p .shot video{width:100%}
     .navr .links{display:none}
+    nav{padding:18px 0 10px}
+    .mnav{display:flex;position:sticky;top:0;z-index:5;margin:0 -22px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+    .mnav a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:14.5px;font-weight:600}
+    h2{scroll-margin-top:62px;margin-top:54px}
+    header{padding-top:28px}
+    .hero{gap:16px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .stat{min-width:0;padding:10px}.stat b{font-size:19px}.stat span{display:block;font-size:11.5px;line-height:1.3}
+    .card{padding:4px 16px}.card[open]{padding-bottom:16px}
+    .card h3{min-height:48px;margin:0}
+    .card h3::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+    .card[open] h3::after{transform:rotate(225deg)}
   }
 </style>
 </head>
@@ -124,7 +144,7 @@ en:{dir:"ltr",
  projT:"Projects",projS:"Things I built and actually use. Each one taught me a piece of the stack.",
  toolT:"Toolkit · 2026",toolS:"The tools I learned this year, grouped by what they solve, and what I used each one for.",
  conT:"Let's talk",conP:"If you're hiring for AI, automation or solutions roles, or just want to see how something here was built, write or call me.",
- upd:"Last updated: December 2026",cv:"Download CV",cvf:"cv/David_Lerner_CV_EN.pdf",stats:[["6","apps built"],["2","live in production"],["24/7","home server"],["3","languages"]],ck:["This site uses Google Analytics to count visits. Nothing is stored unless you accept.","Accept","Reject"],name:"David Lerner",loc:"Tel Aviv, Israel · EN · HE · ES",mail:"Email me",
+ upd:"Last updated: December 2026",cv:"Download CV",cvf:"cv/David_Lerner_CV_EN.pdf",stats:[["6","apps built"],["2","live in production"],["24/7","home server"],["3","languages"]],demo:"Try the demo",ck:["Allow Google Analytics?","Yes","No","Counts visits. Nothing is stored unless you accept."],name:"David Lerner",loc:"Tel Aviv, Israel · EN · HE · ES",mail:"Email me",
  status:{live:"Live",priv:"Private · personal use",dev:"In progress"}
 },
 es:{dir:"ltr",
@@ -137,7 +157,7 @@ es:{dir:"ltr",
  projT:"Proyectos",projS:"Cosas que construí y que uso de verdad. Cada una me enseñó una parte del stack.",
  toolT:"Herramientas · 2026",toolS:"Lo que aprendí este año, agrupado por el problema que resuelve y para qué usé cada cosa.",
  conT:"Hablemos",conP:"Si buscas a alguien para IA, automatización o soluciones, o quieres ver cómo construí algo de acá, escríbeme o llámame.",
- upd:"Actualizado: diciembre 2026",cv:"Descargar CV",cvf:"cv/David_Lerner_CV_EN.pdf",stats:[["6","apps construidas"],["2","en producción"],["24/7","servidor en casa"],["3","idiomas"]],ck:["Este sitio usa Google Analytics para contar visitas. No se guarda nada a menos que aceptes.","Aceptar","Rechazar"],name:"David Lerner",loc:"Tel Aviv, Israel · EN · HE · ES",mail:"Escríbeme",
+ upd:"Actualizado: diciembre 2026",cv:"Descargar CV (inglés)",cvf:"cv/David_Lerner_CV_EN.pdf",stats:[["6","apps construidas"],["2","en producción"],["24/7","servidor en casa"],["3","idiomas"]],demo:"Probar la demo",ck:["¿Permitir Google Analytics?","Sí","No","Cuenta visitas. No se guarda nada a menos que aceptes."],name:"David Lerner",loc:"Tel Aviv, Israel · EN · HE · ES",mail:"Escríbeme",
  status:{live:"Publicada",priv:"Privada · uso personal",dev:"En desarrollo"}
 },
 he:{dir:"rtl",
@@ -150,12 +170,12 @@ he:{dir:"rtl",
  projT:"פרויקטים",projS:"דברים שבניתי ושאני באמת משתמש בהם. כל אחד לימד אותי חלק אחר מה־stack.",
  toolT:"ארגז כלים · 2026",toolS:"הכלים שלמדתי השנה, לפי הבעיה שהם פותרים, ולמה השתמשתי בכל אחד.",
  conT:"בואו נדבר",conP:"אם אתם מגייסים לתפקידי AI, אוטומציה או פתרונות, או רוצים לראות איך בניתי משהו כאן, אפשר לכתוב או להתקשר.",
- upd:"עודכן: דצמבר 2026",cv:"הורדת קורות חיים",cvf:"cv/David_Lerner_CV_HE.pdf",stats:[["6","אפליקציות שבניתי"],["2","באוויר"],["24/7","שרת ביתי"],["3","שפות"]],ck:["האתר משתמש ב־Google Analytics כדי לספור ביקורים. שום דבר לא נשמר אם לא תאשרו.","אישור","דחייה"],name:"דויד לרנר",loc:"תל אביב · אנגלית · עברית · ספרדית",mail:"שלחו מייל",
+ upd:"עודכן: דצמבר 2026",cv:"הורדת קורות חיים",cvf:"cv/David_Lerner_CV_HE.pdf",stats:[["6","אפליקציות שבניתי"],["2","באוויר"],["24/7","שרת ביתי"],["3","שפות"]],demo:"לנסות את הדמו",ck:["לאפשר Google Analytics?","כן","לא","סופר ביקורים. שום דבר לא נשמר אם לא תאשרו."],name:"דויד לרנר",loc:"תל אביב · אנגלית · עברית · ספרדית",mail:"שלחו מייל",
  status:{live:"באוויר",priv:"פרטי · לשימוש אישי",dev:"בפיתוח"}
 }};
 
 var P=[
-{shot:"img/shaah.jpg",video:"media/shaah-demo.mp4",name:"SHAAH",url:"https://shaah.dafhq.com",st:"live",
+{shot:"img/shaah.jpg",video:"media/shaah-demo.mp4",name:"SHAAH",url:"https://shaah.dafhq.com",demo:"https://shaah.dafhq.com/demo",st:"live",
  tags:["PWA","Supabase","Google OAuth","RLS","Android"],
  en:{w:"Habit tracker that grades every day from F to S+.",b:["Weighted scoring in 3 levels (core, habits, bonus) with history by week, month and year","Real-time sync between iPhone, Android and desktop, with per-user data protection","Routine runner with timers; closed testing on Google Play"]},
  es:{w:"Tracker de hábitos que le pone nota a cada día, de F a S+.",b:["Puntaje ponderado en 3 niveles (core, hábitos, bonus) con historial por semana, mes y año","Sync en tiempo real entre iPhone, Android y escritorio, con los datos protegidos por usuario","Rutinas con temporizador; en prueba cerrada en Google Play"]},
@@ -229,21 +249,24 @@ var G=[
 ];
 
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var wide=matchMedia('(min-width:761px)');
+wide.addEventListener('change',function(){Array.prototype.forEach.call(document.querySelectorAll('details.card'),function(d){d.open=wide.matches})});
 function render(l){
  var t=T[l],h=document.documentElement;h.lang=l;h.dir=t.dir;
  var o='<nav><div class="brand">DAF<span>·</span>HQ</div><div class="navr"><span class="links"><a href="#projects">'+t.nav[0]+'</a> &nbsp; <a href="#toolkit">'+t.nav[1]+'</a> &nbsp; <a href="#contact">'+t.nav[2]+'</a></span><div class="lang">'+
   ['en','he','es'].map(function(k){return '<button data-k="'+k+'" class="'+(k===l?'on':'')+'">'+({en:'EN',he:'עב',es:'ES'})[k]+'</button>'}).join('')+'</div></div></nav>';
- o+='<header><div class="hero"><div class="av"><img src="img/david.jpg" alt="David Lerner" width="160" height="160"></div><p class="kicker" style="margin:0">'+t.kicker+'</p></div><h1>'+t.h1+'</h1><p class="lead">'+t.lead+'</p><div class="ctas"><a class="btn pri" href="#projects">'+t.cta1+'</a><a class="btn sec" href="https://github.com/trypartylol-max" rel="noopener">'+t.cta2+' ↗</a><a class="btn sec" href="'+t.cvf+'" download>⬇ '+t.cv+'</a><a class="btn sec" href="#contact">'+t.nav[2]+'</a></div><span class="pill">● '+t.open+'</span><div class="stats">'+t.stats.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div></header>';
+ o+='<div class="mnav"><a href="#projects">'+t.nav[0]+'</a><a href="#toolkit">'+t.nav[1]+'</a><a href="#contact">'+t.nav[2]+'</a></div>';
+ o+='<header><div class="hero"><div class="av"><img src="img/david.jpg" alt="David Lerner" width="160" height="160"></div><div><p class="kicker" style="margin:0">'+t.kicker+'</p><span class="pill">● '+t.open+'</span></div></div><h1>'+t.h1+'</h1><p class="lead">'+t.lead+'</p><div class="ctas"><a class="btn pri" href="'+t.cvf+'" download>⬇ '+t.cv+'</a><a class="btn pri2" href="#contact">'+t.nav[2]+'</a><a class="btn sec" href="#projects">'+t.cta1+'</a><a class="ghl" href="https://github.com/trypartylol-max" rel="noopener">'+t.cta2+' ↗</a></div><div class="stats">'+t.stats.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div></header>';
  o+='<h2 id="projects">'+t.projT+'</h2><p class="sub">'+t.projS+'</p><div class="proj">';
  P.forEach(function(p){var c=p[l];
   var media=p.video?'<div class="shot"><video src="'+p.video+'" poster="'+p.shot+'" autoplay muted loop playsinline preload="metadata" width="390" height="844" aria-label="'+p.name+' demo"></video></div>':p.shot?'<div class="shot"><img src="'+p.shot+'" alt="'+p.name+'" loading="lazy" width="390" height="844"></div>':'<div class="ico">'+(p.icoImg?'<img src="'+p.icoImg+'" alt="">':p.ico)+'</div>';
-  o+='<div class="p">'+media+'<div><h3>'+(p.url?'<a href="'+p.url+'" style="color:#fff">'+p.name+' ↗</a>':p.name)+'</h3><p class="what">'+esc(c.w)+'</p><ul>'+c.b.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="tags">'+p.tags.map(function(x){return '<span class="tag">'+x+'</span>'}).join('')+'</div><div class="st"><b>●</b> '+t.status[p.st]+'</div></div></div>';
+  o+='<div class="p">'+media+'<div><h3>'+(p.url?'<a href="'+p.url+'" style="color:#fff">'+p.name+' ↗</a>':p.name)+'</h3><p class="what">'+esc(c.w)+'</p><ul>'+c.b.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="tags">'+p.tags.map(function(x){return '<span class="tag">'+x+'</span>'}).join('')+'</div><div class="st"><b>●</b> '+t.status[p.st]+'</div>'+(p.demo?'<a class="btn pri demo" href="'+p.demo+'">'+t.demo+' →</a>':'')+'</div></div>';
  });
  o+='</div><h2 id="toolkit">'+t.toolT+'</h2><p class="sub">'+t.toolS+'</p><div class="grid">';
- G.forEach(function(g){o+='<div class="card"><h3><span>'+g.i+'</span>'+esc(g[l][0])+'</h3><p class="why">'+esc(g[l][1])+'</p><dl>'+g.items.map(function(it){return '<dt dir="ltr" style="text-align:start">'+esc(it[0])+'</dt><dd>'+esc(it[1][l])+'</dd>'}).join('')+'</dl></div>'});
+ G.forEach(function(g){o+='<details class="card"'+(wide.matches?' open':'')+'><summary><h3><span>'+g.i+'</span>'+esc(g[l][0])+'</h3></summary><p class="why">'+esc(g[l][1])+'</p><dl>'+g.items.map(function(it){return '<dt dir="ltr" style="text-align:start">'+esc(it[0])+'</dt><dd>'+esc(it[1][l])+'</dd>'}).join('')+'</dl></details>'});
  o+='</div><h2 id="contact">'+t.conT+'</h2><div class="contact"><div><p style="color:#fff;font-weight:700;font-size:18px;margin-bottom:6px">'+t.name+'</p><p>'+t.conP+'</p><ul class="cl"><li>✉️ <a href="mailto:hello.shaah.app@gmail.com">hello.shaah.app@gmail.com</a></li><li>📞 <a href="tel:+972554609197" dir="ltr">+972 55-460-9197</a></li><li>💬 <a href="https://wa.me/972554609197" rel="noopener">WhatsApp</a></li><li>💼 <a href="https://www.linkedin.com/in/david-lerner-ai/" rel="noopener">LinkedIn</a></li><li>🐙 <a href="https://github.com/trypartylol-max" rel="noopener">github.com/trypartylol-max</a></li><li>📍 '+t.loc+'</li></ul></div><div class="ctas"><a class="btn pri" href="mailto:hello.shaah.app@gmail.com">'+t.mail+'</a><a class="btn sec" href="https://wa.me/972554609197" rel="noopener">WhatsApp ↗</a><a class="btn sec" href="'+t.cvf+'" download>⬇ '+t.cv+'</a></div></div>';
  var cs=null;try{cs=localStorage.getItem('consent')}catch(e){}
- if(!cs)o+='<div id="consent" role="dialog"><p>'+t.ck[0]+'</p><div class="ctas"><button class="btn pri" data-c="granted">'+t.ck[1]+'</button><button class="btn sec" data-c="denied" style="background:none">'+t.ck[2]+'</button></div></div>';
+ if(!cs)o+='<div id="consent" role="dialog" aria-label="'+t.ck[0]+'"><p title="'+t.ck[3]+'">'+t.ck[0]+'</p><div class="ctas"><button class="btn pri" data-c="granted">'+t.ck[1]+'</button><button class="btn sec" data-c="denied">'+t.ck[2]+'</button></div></div>';
  o+='<footer><span>© 2026 DAF HQ · David Apps Factory</span><span>'+t.upd+'</span></footer>';
  document.getElementById('app').innerHTML=o;
  Array.prototype.forEach.call(document.querySelectorAll('#consent button'),function(b){b.onclick=function(){var v=b.dataset.c;try{localStorage.setItem('consent',v)}catch(e){}if(v==='granted'){gtag('consent','update',{analytics_storage:'granted'})}var el=document.getElementById('consent');if(el)el.remove()}});

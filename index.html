@@ -159,6 +159,16 @@
     .stage figcaption a{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
     h2{font-size:clamp(36px,3.2vw,46px);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin:120px 0 12px;scroll-margin-top:32px}
     .sub{font-size:18px;margin-bottom:34px;max-width:60ch}
+    /* SHAAH: el proyecto principal */
+    .feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,4vw,60px);align-items:center;margin:0 0 56px;padding:clamp(32px,3.4vw,52px);padding-inline-end:0;background:#0d0d18;border-radius:24px;overflow:hidden}
+    .feat h3{display:flex;align-items:center;gap:18px;margin:0 0 16px;color:#fff;font:700 clamp(52px,4.8vw,72px)/1 Bricolage,system-ui,sans-serif;letter-spacing:-.035em}
+    .feat h3 img{border-radius:16px}
+    .feat .what{margin:0 0 22px;color:#fff;font-size:22px;line-height:1.35;text-wrap:balance}
+    .gr{display:flex;align-items:baseline;gap:clamp(12px,1.3vw,20px);margin:0 0 24px;font:700 clamp(30px,2.8vw,40px)/1 Bricolage,system-ui,sans-serif}
+    [dir=rtl] .gr{justify-content:flex-end}
+    .feat ul{margin:0 0 18px;padding-inline-start:18px;font-size:16.5px;line-height:1.5}.feat li{margin:0 0 7px}.feat li::marker{color:var(--muted)}
+    .feat .stack{margin:0 0 26px}
+    .feat .fim{display:block;height:auto;width:122%;max-width:none;align-self:center;border-radius:14px;border:1px solid #2a2a42}
     /* proyectos: una lista que se recorre de un vistazo */
     .row{display:grid;grid-template-columns:64px minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:0 32px;padding:32px 0;border-top:1px solid var(--line);align-items:start}
     .row:last-child{border-bottom:1px solid var(--line)}
@@ -207,7 +217,7 @@ en:{dir:"ltr",
  projT:"Projects",projS:"Things I built and actually use. Each one taught me a piece of the stack.",
  toolT:"Toolkit · 2026",toolS:"The tools I learned this year, grouped by what they solve, and what I used each one for.",
  conT:"Let's talk",conP:"If you're hiring for AI, automation or solutions roles, or just want to see how something here was built, write or call me.",
- upd:"Last updated: December 2026",cv:"Download CV",cvf:"cv/David_Lerner_CV_EN.pdf",stats:[["6","apps built"],["2","live in production"],["24/7","home server"],["3","languages"]],demo:"Try the demo",openApp:"Open the app",stage:"SHAAH, my habit tracker, on a computer and a phone",ck:["Allow Google Analytics?","Yes","No","Counts visits. Nothing is stored unless you accept."],name:"David Lerner",loc:"Tel Aviv, Israel · EN · HE · ES",mail:"Email me",
+ upd:"Last updated: December 2026",cv:"Download CV",cvf:"cv/David_Lerner_CV_EN.pdf",stats:[["6","apps built"],["2","live in production"],["24/7","home server"],["3","languages"]],demo:"Try the demo",openApp:"Open the app",stage:"SHAAH, my habit tracker, on a computer and a phone",month:"A month in SHAAH: every day with its grade",ck:["Allow Google Analytics?","Yes","No","Counts visits. Nothing is stored unless you accept."],name:"David Lerner",loc:"Tel Aviv, Israel · EN · HE · ES",mail:"Email me",
  status:{live:"Live",priv:"Private · personal use",dev:"In progress"}
 },
 es:{dir:"ltr",
@@ -220,7 +230,7 @@ es:{dir:"ltr",
  projT:"Proyectos",projS:"Cosas que construí y que uso de verdad. Cada una me enseñó una parte del stack.",
  toolT:"Herramientas · 2026",toolS:"Lo que aprendí este año, agrupado por el problema que resuelve y para qué usé cada cosa.",
  conT:"Hablemos",conP:"Si buscas a alguien para IA, automatización o soluciones, o quieres ver cómo construí algo de acá, escríbeme o llámame.",
- upd:"Actualizado: diciembre 2026",cv:"Descargar CV (inglés)",cvf:"cv/David_Lerner_CV_EN.pdf",stats:[["6","apps construidas"],["2","en producción"],["24/7","servidor en casa"],["3","idiomas"]],demo:"Probar la demo",openApp:"Abrir la app",stage:"SHAAH, mi tracker de hábitos, en la compu y el celular",ck:["¿Permitir Google Analytics?","Sí","No","Cuenta visitas. No se guarda nada a menos que aceptes."],name:"David Lerner",loc:"Tel Aviv, Israel · EN · HE · ES",mail:"Escríbeme",
+ upd:"Actualizado: diciembre 2026",cv:"Descargar CV (inglés)",cvf:"cv/David_Lerner_CV_EN.pdf",stats:[["6","apps construidas"],["2","en producción"],["24/7","servidor en casa"],["3","idiomas"]],demo:"Probar la demo",openApp:"Abrir la app",stage:"SHAAH, mi tracker de hábitos, en la compu y el celular",month:"Un mes en SHAAH: cada día con su nota",ck:["¿Permitir Google Analytics?","Sí","No","Cuenta visitas. No se guarda nada a menos que aceptes."],name:"David Lerner",loc:"Tel Aviv, Israel · EN · HE · ES",mail:"Escríbeme",
  status:{live:"Publicada",priv:"Privada · uso personal",dev:"En desarrollo"}
 },
 he:{dir:"rtl",
@@ -233,7 +243,7 @@ he:{dir:"rtl",
  projT:"פרויקטים",projS:"דברים שבניתי ושאני באמת משתמש בהם. כל אחד לימד אותי חלק אחר מה־stack.",
  toolT:"ארגז כלים · 2026",toolS:"הכלים שלמדתי השנה, לפי הבעיה שהם פותרים, ולמה השתמשתי בכל אחד.",
  conT:"בואו נדבר",conP:"אם אתם מגייסים לתפקידי AI, אוטומציה או פתרונות, או רוצים לראות איך בניתי משהו כאן, אפשר לכתוב או להתקשר.",
- upd:"עודכן: דצמבר 2026",cv:"הורדת קורות חיים",cvf:"cv/David_Lerner_CV_HE.pdf",stats:[["6","אפליקציות שבניתי"],["2","באוויר"],["24/7","שרת ביתי"],["3","שפות"]],demo:"לנסות את הדמו",openApp:"לפתיחת האפליקציה",stage:"SHAAH, אפליקציית ההרגלים שלי, במחשב ובטלפון",ck:["לאפשר Google Analytics?","כן","לא","סופר ביקורים. שום דבר לא נשמר אם לא תאשרו."],name:"דויד לרנר",loc:"תל אביב · אנגלית · עברית · ספרדית",mail:"שלחו מייל",
+ upd:"עודכן: דצמבר 2026",cv:"הורדת קורות חיים",cvf:"cv/David_Lerner_CV_HE.pdf",stats:[["6","אפליקציות שבניתי"],["2","באוויר"],["24/7","שרת ביתי"],["3","שפות"]],demo:"לנסות את הדמו",openApp:"לפתיחת האפליקציה",stage:"SHAAH, אפליקציית ההרגלים שלי, במחשב ובטלפון",month:"חודש ב־SHAAH: ציון לכל יום",ck:["לאפשר Google Analytics?","כן","לא","סופר ביקורים. שום דבר לא נשמר אם לא תאשרו."],name:"דויד לרנר",loc:"תל אביב · אנגלית · עברית · ספרדית",mail:"שלחו מייל",
  status:{live:"באוויר",priv:"פרטי · לשימוש אישי",dev:"בפיתוח"}
 }};
 
@@ -318,7 +328,8 @@ wide.addEventListener('change',function(){Array.prototype.forEach.call(document.
 var desk=matchMedia('(min-width:1000px)'),cur='en',tk=0;
 desk.addEventListener('change',function(){render(cur)});
 function stage(t){var p=P[0];return '<figure class="stage"><img class="pc" src="img/shaah-desktop.jpg" alt="" width="1920" height="1200"><video class="ph" src="'+p.video+'" poster="'+p.shot+'" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="SHAAH demo"></video><figcaption>'+t.stage+' <a href="'+p.demo+'">'+t.demo+'</a></figcaption></figure>'}
-function rows(t,l){return '<div class="rows">'+P.map(function(p){var c=p[l];return '<article class="row"><div class="rico">'+(p.icoImg?'<img src="'+p.icoImg+'" alt="">':p.ico)+'</div><div><h3>'+p.name+'</h3><p class="what">'+esc(c.w)+'</p></div><ul>'+c.b.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="meta"><p class="stack"><bdi>'+p.tags.join(', ')+'</bdi></p>'+(p.url?'<a class="btn '+(p.demo?'pri':'sec')+'" href="'+(p.demo||p.url)+'">'+(p.demo?t.demo:t.openApp)+'</a>':'<span class="priv">'+t.status[p.st]+'</span>')+'</div></article>'}).join('')+'</div>'}
+function feature(t,l){var p=P[0],c=p[l];return '<article class="feat"><div class="ftx"><h3><img src="'+p.icoImg+'" alt="" width="60" height="60">'+p.name+'</h3><p class="what">'+esc(c.w)+'</p><div class="gr" dir="ltr" aria-hidden="true">'+[['F','#ef4444'],['D','#f97316'],['C','#f59e0b'],['B','#60a5fa'],['A','#4ade80'],['S','#FFD700'],['S+','#FFF1A8']].map(function(x){return '<span style="color:'+x[1]+'">'+x[0]+'</span>'}).join('')+'</div><ul>'+c.b.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="stack"><bdi>'+p.tags.join(', ')+'</bdi></p><div class="ctas"><a class="btn pri" href="'+p.demo+'">'+t.demo+'</a><a class="btn sec" href="'+p.url+'">'+t.openApp+'</a></div></div><img class="fim" src="img/shaah-month.jpg" alt="'+t.month+'" loading="lazy" width="1892" height="914"></article>'}
+function rows(t,l){return feature(t,l)+'<div class="rows">'+P.slice(1).map(function(p){var c=p[l];return '<article class="row"><div class="rico">'+(p.icoImg?'<img src="'+p.icoImg+'" alt="">':p.ico)+'</div><div><h3>'+p.name+'</h3><p class="what">'+esc(c.w)+'</p></div><ul>'+c.b.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="meta"><p class="stack"><bdi>'+p.tags.join(', ')+'</bdi></p>'+(p.url?'<a class="btn '+(p.demo?'pri':'sec')+'" href="'+(p.demo||p.url)+'">'+(p.demo?t.demo:t.openApp)+'</a>':'<span class="priv">'+t.status[p.st]+'</span>')+'</div></article>'}).join('')+'</div>'}
 function tools(l){return '<div class="tk"><div class="tkl" role="tablist" aria-orientation="vertical">'+G.map(function(g,i){return '<button role="tab" id="tb'+i+'" aria-controls="tkp" aria-selected="'+(i===tk)+'" tabindex="'+(i===tk?0:-1)+'"><span>'+g.i+'</span>'+esc(g[l][0])+'</button>'}).join('')+'</div><div class="tkp" id="tkp" role="tabpanel" aria-labelledby="tb'+tk+'">'+panel(l)+'</div></div>'}
 function panel(l){var g=G[tk];return '<p class="why">'+esc(g[l][1])+'</p><dl>'+g.items.map(function(it){return '<div><dt><bdi>'+esc(it[0])+'</bdi></dt><dd>'+esc(it[1][l])+'</dd></div>'}).join('')+'</dl>'}
 function pick(i,l,focus){tk=(i+G.length)%G.length;Array.prototype.forEach.call(document.querySelectorAll('.tkl button'),function(b,k){b.setAttribute('aria-selected',k===tk);b.tabIndex=k===tk?0:-1;if(k===tk&&focus)b.focus()});var p=document.getElementById('tkp');p.setAttribute('aria-labelledby','tb'+tk);p.innerHTML=panel(l)}

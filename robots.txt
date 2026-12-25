@@ -1,3 +1,4 @@
 User-agent: *
+Disallow: /cv/
 Allow: /
 Sitemap: https://dafhq.com/sitemap.xml

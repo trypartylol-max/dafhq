@@ -142,7 +142,7 @@
   .les .mles p{margin:0;font:700 23px/1.25 var(--disp);letter-spacing:-.015em;color:#fff;text-wrap:balance}.mles p::first-letter{text-transform:uppercase}
   @media (prefers-reduced-motion:reduce){.mile *,.mile i::before,.mile i::after,.mpan::before,.mpan>.on{transition:none}}
   @media (min-width:1000px){.mile{margin:0;padding:4px 0 10px;overflow:visible}.mile button,.mile button:last-child{flex:1 1 0;min-width:0}.mile em bdi{font-size:clamp(38px,3.6vw,52px)}
-    .mpan{margin-top:26px;padding:36px 38px}.mpan::before{inset-inline-start:calc(var(--n,0)*20% + 24px)}.mpan>div{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(36px,5vw,76px)}.mpan .mlead{font-size:22px}
+    .mpan{margin-top:26px;padding:36px 38px}.mpan::before{inset-inline-start:calc(var(--n,0)*16.666667% + 24px)}.mpan>div{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(36px,5vw,76px)}.mpan .mlead{font-size:22px}
     .mles{padding:0;padding-inline-start:clamp(28px,3vw,44px);border:0;border-inline-start:1px solid #2a2a42}.les .mles p{font-size:clamp(24px,2.1vw,30px)}}
   /* herramientas: cada una con su prueba */
   .tools{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
@@ -310,20 +310,30 @@
   .gallery .fold[open]{grid-column:1/-1}
   .gallery [open] .preview{display:none}
   .folds.gallery .fold .in{padding:12px clamp(12px,2vw,30px) 30px}
-  @media(min-width:680px){
-   .gallery.folds{grid-template-columns:repeat(2,minmax(0,1fr))}
-   .gallery #homecloud{grid-column:1/-1}
-   .gallery #homecloud:not([open]) summary{grid-template-columns:40% 42px minmax(0,1fr) 24px;align-items:center}
-   .gallery #homecloud .preview{grid-column:1;margin:-18px 8px -18px -18px;margin-inline:-18px 8px;border-radius:20px;min-height:160px}
-  }
-  @media(min-width:1040px){
-   .gallery.folds{grid-template-columns:repeat(6,minmax(0,1fr))}
-   .gallery .fold:not([open]){grid-column:span 2}
-   .gallery .fold:nth-child(-n+2):not([open]){grid-column:span 3}
-   .gallery #homecloud:not([open]){grid-column:span 2}
-   .gallery #homecloud:not([open]) summary{grid-template-columns:42px minmax(0,1fr) 24px;align-items:start}
-   .gallery #homecloud .preview{grid-column:1/-1;margin:-18px -18px 4px;border-radius:21px 21px 0 0;min-height:0}
-  }
+  .macNote{font-size:16px;color:#c6c5da;margin:0 0 22px}
+  .area{display:flex;align-items:center;gap:16px;color:#ddddec;font-size:clamp(22px,2vw,28px);margin:0 0 24px;scroll-margin-top:96px}
+  .area:after{content:"";height:1px;flex:1;background:var(--line)}
+  #automation,.others section+.area{margin-top:clamp(56px,7vw,98px)}
+  .processes{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+  .process{--ink:#9ccaff;display:flex;flex-direction:column;min-width:0;padding:clamp(20px,3vw,34px);border-radius:22px;border:1px solid #303149;background:linear-gradient(145deg,#141c33,var(--panel) 60%);scroll-margin-top:90px}
+  #n8n{--ink:#ffac93;background:linear-gradient(145deg,#281925,var(--panel) 60%)}
+  .processHead{display:flex;align-items:center;gap:12px}
+  .processHead svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .process h4{font:700 clamp(25px,2.4vw,34px)/1.1 var(--disp);color:#fff;margin:0}
+  .process p{font-size:16px;color:#c6c5da;margin:0 0 24px}
+  .process .purpose{font-size:19px;font-weight:600;color:var(--ink);margin:22px 0 8px}
+  .process ol{display:flex;list-style:none;padding:0;gap:10px;margin:auto 0 20px}
+  .process li{flex:1;border-top:1px solid #ffffff30;padding:12px 0 0;font-size:15px;line-height:1.35;font-weight:600;color:#eeeef9}
+  .process li bdi{display:block;color:var(--ink);font:14px monospace;margin-bottom:6px}
+  .mock{padding:14px 16px;border-radius:12px;background:#07070fb0;color:#fff;font-size:16px}
+  .mock small,.demoTag{display:block;font:700 11px/1.3 system-ui;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+  #netaudit .shot,#netaudit .preview{position:relative}
+  #netaudit .demoTag{position:absolute;z-index:1;inset-inline-start:12px;bottom:12px;margin:0;padding:6px 10px;background:#e3d9ff;border-radius:6px;color:#171127}
+  #netaudit .shot{padding-bottom:44px;background:#0b0b10}
+  @media(min-width:720px){.processes,.gallery.systems{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:960px){.gallery.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:440px){.process ol{flex-direction:column}.process li{display:flex;gap:12px}.process li bdi{margin:0}}
+  @media(min-width:1000px) and (max-width:1180px){.mile .phase{font-size:13px;gap:5px}.phase svg{width:30px;height:30px;padding:6px}.mile b{font-size:18px;padding-inline-end:12px}.mile em bdi{font-size:31px}}
   .choose{color:#d6d6e2}
   .mile .phase{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;font:600 15px/1.2 var(--disp);color:#c0c0d5}
   .phase svg{width:38px;height:38px;padding:8px;background:#1d1e30;border-radius:11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
@@ -331,13 +341,8 @@
   .mile button[aria-selected=true] .phase svg{background:var(--accent);color:#07070f}
   .mile button em{min-height:54px;align-items:center;color:var(--soft)}
   .mile button em span{padding:0;overflow-wrap:anywhere}
-  @media(min-width:680px){
-   .gallery:has([open]) .fold:not([open]),.gallery:has([open]) #homecloud:not([open]){grid-column:span 1}
-   .gallery:has([open]) #homecloud:not([open]) summary{grid-template-columns:42px minmax(0,1fr) 24px;align-items:start}
-   .gallery:has([open]) #homecloud .preview{grid-column:1/-1;margin:-18px -18px 4px;border-radius:21px 21px 0 0;min-height:0}
-   .gallery.folds:has([open]){grid-template-columns:repeat(2,minmax(0,1fr))}
-   .gallery.folds:has([open]) .fold:nth-child(-n+2):not([open]){grid-column:span 1}
-  }
+  .gallery:has([open]){grid-template-columns:minmax(0,1fr)}
+  .gallery:has([open]) .fold:not([open]) .preview{display:none}
 </style>
 </head>
 <body>
@@ -397,7 +402,7 @@ var G=[
 ["Claude Code",{en:"A SHAAH change, from request to release",es:"Un cambio de SHAAH, del pedido a la publicación",he:"שינוי ב־SHAAH, מהבקשה ועד השחרור"},"shaah/pull/181"],
 ["Claude + ChatGPT agent",{en:"I split the work first, then both run at the same time",es:"Primero reparto el trabajo y después los dos avanzan a la vez",he:"קודם אני מחלק את העבודה, ואז שניהם עובדים במקביל"},""],
 ["MCP",{en:"A connector so Claude or ChatGPT can log my habits in SHAAH",es:"Un conector para que Claude o ChatGPT anoten mis hábitos en SHAAH",he:"מחבר שמאפשר ל־Claude או ל־ChatGPT לרשום הרגלים ב־SHAAH"},"shaah/pull/186"],
-["n8n, self-hosted",{en:"Reads my Wolt receipts from Gmail and writes them into my money sheet, on my own server",es:"Lee mis recibos de Wolt en Gmail y los anota en mi planilla de plata, en mi propio servidor",he:"קורא את הקבלות של Wolt מה־Gmail ורושם אותן בגיליון הכסף שלי, על השרת שלי"},""],
+["n8n, self-hosted",{en:"Reads my Wolt receipts from Gmail and writes them into my money sheet, on my own server",es:"Lee mis recibos de Wolt en Gmail y los anota en mi planilla de plata, en mi propio servidor",he:"קורא את הקבלות של Wolt מה־Gmail ורושם אותן בגיליון הכסף שלי, על השרת שלי"},"#n8n"],
 ["Telegram bot, scheduled AI",{en:"A job-alert bot: an AI task ranks new job ads against my CV and sends me the best ones",es:"Un bot de empleos: una tarea de IA compara avisos nuevos con mi CV y me manda los mejores",he:"בוט משרות: משימת AI משווה מודעות חדשות לקורות החיים שלי ושולחת לי את הטובות"},""],
 ["Playwright",{en:"Tests that open the app in a real browser before each release",es:"Pruebas que abren la app en un navegador real antes de publicar",he:"בדיקות שפותחות את האפליקציה בדפדפן אמיתי לפני כל שחרור"},"shaah/tree/main/tests"],
 ["Supabase, Postgres",{en:"SHAAH's database, one migration per change",es:"La base de datos de SHAAH, una migración por cambio",he:"מסד הנתונים של SHAAH, מיגרציה לכל שינוי"},""],
@@ -449,7 +454,7 @@ he:{ftT:"נבחרים",ft:[["shaah", "SHAAH", "shaah-today.jpg", "כמה התק�
  fT:"מהגרסה הראשונה ועד היום",may:"26 במאי 2026",now:"25 בדצמבר 2026",res:"שבעה חודשים, יותר מ־790 קומיטים ב־68 ימים. אני מחליט מה נשאר ומה יורד; סוכני AI כותבים איתי את הקוד.",bef:"לפני",aft:"אחרי",pr:"PR"}
 };
 
-var LK=['','shaah/tree/main/tests','','shaah/pull/104','shaah/pull/181'];
+var LK=['','shaah/tree/main/tests','','shaah/pull/104','shaah/pull/181','shaah/pull/192'];
 function vid(src,poster,w,h,label){return '<video src="'+src+'" poster="'+poster+'" autoplay muted loop playsinline preload="metadata" width="'+w+'" height="'+h+'" aria-label="'+label+'"></video>'}
 function chips(x){return '<ul class="stack">'+x.split(', ').map(function(i){return '<li><bdi>'+i+'</bdi></li>'}).join('')+'</ul>'}
 // Los 24 días de ejemplo del calendario: alto = puntaje, color = nota.
@@ -533,14 +538,129 @@ var story={
 };
 function spotlight(l,t){
  var a=story[l],avg=Math.round(DAYS.reduce(function(x,y){return x+y},0)/DAYS.length);
- return '<div class="spot"><div><p class="what">'+t.shaah+'</p><p class="why">'+a.why+'</p>'+
+ return '<div class="spot"><div><p class="what">'+t.shaah+'</p><p class="why">'+a.why+'</p><p class="macNote">'+updates[l].mac+'</p>'+
  '<div class="ctas"><a class="btn pri" href="https://shaah.dafhq.com/#'+l+'">'+a.explore+'</a><a class="btn sec" href="https://shaah.dafhq.com/demo/">'+t.full+'</a></div>'+
  '<div class="moreS"><a href="https://trypartylol-max.github.io/shaah/">'+t.openApp+'</a><a href="'+GH+'shaah">'+a.source+'</a></div></div>'+
  '<div class="sampleS"><div class="summaryS"><span>'+t.bars+'</span><strong>'+a.avg+' <bdi>'+avg+'%</bdi></strong></div>'+
  '<div class="bars" dir="ltr" aria-hidden="true">'+DAYS.map(function(v){return '<i style="height:'+v+'%;background:'+(v>=85?'var(--accent)':v>=72?'#a4b5ff':'#85859e')+'"></i>'}).join('')+'</div>'+
- '<p>'+a.example+'</p>'+chips('PWA, Supabase, Google OAuth, Android')+'</div></div>'
+ '<p>'+a.example+'</p>'+chips('PWA, Supabase, Google OAuth, Android, macOS')+'</div></div>'
 }
 function buildNotes(l){return '<dl class="buildS">'+story[l].notes.map(function(n){return '<div><dt>'+n[0]+'</dt><dd>'+n[1]+'</dd></div>'}).join('')+'</dl>'}
+var updates={
+ "es": {
+  "product": "Desarrollo de producto",
+  "business": "Automatización de procesos",
+  "infra": "Infraestructura y redes",
+  "demo": "Datos de ejemplo",
+  "travel": "De la cotización al recorrido",
+  "travelText": "Creé una herramienta para preparar cotizaciones en PDF, copiar itinerarios y organizar la agenda del conductor. Un buscador ayuda a recuperar cada viaje.",
+  "flow": [
+   "Cotización PDF",
+   "Itinerario",
+   "Agenda del conductor"
+  ],
+  "tour": "Tour por la ciudad",
+  "ride": "Salida del hotel",
+  "expenses": "Registro de gastos",
+  "expenseText": "Con n8n, elijo la categoría de una compra de Apple Pay y el flujo busca la hoja del mes y el año correctos. Otro flujo registra recibos de Wolt desde Gmail.",
+  "pay": [
+   "Apple Pay",
+   "Categoría",
+   "Google Sheets"
+  ],
+  "item": "Café",
+  "category": "Comida",
+  "coach": "En Coach v24 puedes revisar un intento guardado en tu dispositivo, ver correcciones cuadro por cuadro y comparar posturas a pantalla completa.",
+  "mac": "El widget de Mac reutiliza la sesión para consultar el avance sin renovarla en cada lectura.",
+  "opt": "Optimización",
+  "lesson": [
+   "31 de diciembre",
+   "Una carga más ligera",
+   "Reduje el tamaño de los archivos que descarga SHAAH al abrirse.",
+   "−58 KB",
+   "Al compactar JavaScript y CSS, ahorré unos 58 KB de transferencia comprimida. También adelanté la carga de las fuentes y mejoré el contraste del contador.",
+   "Después de publicar, mido cuánto descarga el navegador y qué puede leer el usuario al abrir la app."
+  ]
+ },
+ "en": {
+  "product": "Product development",
+  "business": "Business automation",
+  "infra": "Infrastructure & networks",
+  "demo": "Demo data",
+  "travel": "From quote to pickup",
+  "travelText": "I built a tool to prepare PDF quotes, copy itineraries and plan the driver’s schedule. Search makes it easy to look up a trip.",
+  "flow": [
+   "PDF quote",
+   "Itinerary",
+   "Driver schedule"
+  ],
+  "tour": "City tour",
+  "ride": "Hotel pickup",
+  "expenses": "Expense tracking",
+  "expenseText": "I choose a category for an Apple Pay purchase and n8n finds the sheet for the right month and year. Another workflow logs Wolt receipts from Gmail.",
+  "pay": [
+   "Apple Pay",
+   "Category",
+   "Google Sheets"
+  ],
+  "item": "Coffee",
+  "category": "Food",
+  "coach": "In Coach v24, you can replay an attempt stored on your device, review corrections frame by frame and compare poses in full screen.",
+  "mac": "The Mac widget reuses the active session to check progress without refreshing it on every read.",
+  "opt": "Optimization",
+  "lesson": [
+   "December 31",
+   "A lighter first load",
+   "I reduced the amount of code the browser downloads when SHAAH opens.",
+   "−58 KB",
+   "Minifying JavaScript and CSS saved about 58 KB of compressed data. I also preloaded fonts and improved the contrast of the points counter.",
+   "After shipping, I measure what the browser downloads and check what people can read on first load."
+  ]
+ },
+ "he": {
+  "product": "פיתוח מוצרים",
+  "business": "אוטומציה עסקית",
+  "infra": "תשתיות ורשתות",
+  "demo": "נתונים לדוגמה",
+  "travel": "מהצעת המחיר לאיסוף",
+  "travelText": "בניתי כלי להכנת הצעות מחיר בקובצי PDF, להעתקת מסלולים ולתכנון לוח הזמנים של הנהג. החיפוש מאפשר לאתר כל נסיעה.",
+  "flow": [
+   "הצעת מחיר",
+   "מסלול",
+   "יומן הנהג"
+  ],
+  "tour": "סיור בעיר",
+  "ride": "איסוף מהמלון",
+  "expenses": "רישום הוצאות",
+  "expenseText": "אני בוחר קטגוריה לרכישה ב־Apple Pay ו־n8n מאתר את הגיליון לפי החודש והשנה. תהליך נוסף רושם קבלות של Wolt מתוך Gmail.",
+  "pay": [
+   "Apple Pay",
+   "קטגוריה",
+   "Google Sheets"
+  ],
+  "item": "קפה",
+  "category": "אוכל",
+  "coach": "בגרסה 24 של Coach אפשר לצפות בניסיון שנשמר במכשיר, לעבור על התיקונים תמונה אחר תמונה ולהשוות תנוחות במסך מלא.",
+  "mac": "הווידג׳ט ל־Mac משתמש בחיבור הקיים כדי לבדוק התקדמות בלי לחדש אותו בכל קריאה.",
+  "opt": "אופטימיזציה",
+  "lesson": [
+   "31 בדצמבר",
+   "טעינה קלה יותר",
+   "הקטנתי את כמות הקוד שהדפדפן מוריד בפתיחת SHAAH.",
+   "−58 KB",
+   "צמצום קובצי JavaScript ו־CSS חסך כ־58 ק״ב של נתונים דחוסים. הקדמתי גם את טעינת הגופנים ושיפרתי את הניגודיות של מונה הנקודות.",
+   "אחרי ההשקה אני מודד כמה נתונים הדפדפן מוריד ובודק מה אפשר לקרוא כבר בפתיחה."
+  ]
+ }
+};
+function businessCards(u){
+ function card(id,brand,label,description,steps,example,icon){
+  return '<article id="'+id+'" class="process"><div class="processHead"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icon+'"/></svg><h4><bdi>'+brand+'</bdi></h4></div><p class="purpose">'+label+'</p><p>'+description+'</p><ol>'+steps.map(function(title,i){return '<li><bdi>0'+(i+1)+'</bdi>'+title+'</li>'}).join('')+'</ol><div class="mock"><small>'+u.demo+'</small><div>'+example+'</div></div></article>'
+ }
+ return '<section aria-labelledby="automation"><h3 class="area" id="automation">'+u.business+'</h3><div class="processes">'+
+ card('koshertravel','KosherTravel',u.travel,u.travelText,u.flow,'<bdi>09:00</bdi> · '+u.ride+' · '+u.tour,'M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z')+
+ card('n8n','n8n',u.expenses,u.expenseText,u.pay,u.item+' · '+u.category+' · <bdi>₪12</bdi>','M2 10h5v5H2zM17 3h5v5h-5zM17 16h5v5h-5zM7 12.5h3q2 0 2-2v-3q0-2 2-2h3M10 12.5q2 0 2 2v2q0 2 2 2h3')+'</div></section>'
+}
 var portfolio={
  en:['Featured project','Other projects','Uploads','Testing','Guidelines','Review','Teamwork','Select a milestone to see what changed.'],
  es:['Proyecto destacado','Otros proyectos','Subidas','Pruebas','Guías','Revisión','Equipo','Elige un hito para ver qué cambió.'],
@@ -550,10 +670,10 @@ function thumb(id){
  var suffix=document.documentElement.lang==='es'?'':'-en';
  var files={coach:'coach-clip',cocina:'cocina-app'+suffix,netaudit:'netaudit-app'+suffix,escritorio:'escritorio-app'+suffix};
  if(id==='homecloud')return '<span class="preview" aria-hidden="true"><svg viewBox="0 0 320 156" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke-dasharray="4 6" d="M46 79H274"/><g fill="#0d1722"><rect x="23" y="47" width="34" height="64" rx="6"/><rect x="97" y="35" width="126" height="82" rx="7"/><path d="M83 117h154l-9 7H92Z"/><rect x="249" y="55" width="52" height="49" rx="5"/></g><path d="M35 104h10M249 71h52M249 87h52M258 63h4m-4 16h4m-4 16h4M144 91a12 12 0 0 1-1-24 17 17 0 0 1 33-1 13 13 0 0 1 1 25Z"/></svg></span>';
- return files[id]?'<span class="preview" aria-hidden="true"><img src="img/'+files[id]+'.jpg" alt="" loading="lazy"></span>':''
+ return files[id]?'<span class="preview" aria-hidden="true">'+(id==='netaudit'?'<span class="demoTag">'+updates[document.documentElement.lang].demo+'</span>':'')+'<img src="img/'+files[id]+'.jpg" alt="" loading="lazy"></span>':''
 }
 function milestone(i,titles){
- var paths=['M5 16v4h14v-4M12 15V3M7 8l5-5 5 5','M20 12a8 8 0 1 1-5-7M9 11l3 3 9-10','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M7 10l2.5 2.5L14 8','M9 3h6v5H9zM12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z'];
+ var paths=['M5 16v4h14v-4M12 15V3M7 8l5-5 5 5','M20 12a8 8 0 1 1-5-7M9 11l3 3 9-10','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M7 10l2.5 2.5L14 8','M9 3h6v5H9zM12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z','M3 18a10 10 0 1 1 18 0H3ZM12 14l5-6M4 11h2M12 5v2M18 11h2'];
  return '<span class="phase"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'+titles[i+2]+'</span>'
 }
 function fold(id,head,body,open){head=thumb(id)+head;return '<details class="fold"'+(id?' id="'+id+'"':'')+(open?' open':'')+'><summary>'+head+'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in">'+body+'</div></details>'}
@@ -562,7 +682,7 @@ function app(id,ic,media,name,what,cap,stack,extra){return fold(id,'<img src="im
 function notes(src,h,N){var n=function(side){return '<ol class="n'+side+'">'+N.map(function(x,i){return x[0]===side?'<li style="--y:'+x[1]+'%;order:'+(i+1)+'" value="'+(i+1)+'"><b><i>'+(i+1)+'</i>'+x[2]+'</b><span>'+x[3]+'</span></li>':''}).join('')+'</ol>'};
  return '<div class="map">'+n('a')+'<div class="scr"><img src="img/'+src+'.jpg" alt="" loading="lazy" width="804" height="'+h+'">'+N.map(function(x,i){return '<i style="top:'+x[1]+'%;inset-inline-'+(x[0]==='a'?'start':'end')+':-10px">'+(i+1)+'</i>'}).join('')+'</div>'+n('b')+'</div>'}
 // "over 350 tests" -> 350+ grande y "tests" chico; lo que sigue a la coma se lee en el panel.
-function num(s){var m=s.match(/^(\D*)(\d+)\s+([^,]+)/);return '<em><bdi dir="ltr">'+m[2]+(m[1]?'+':'')+'</bdi><span>'+m[3]+'</span></em>'}
+function num(s){if(s==="−58 KB")return '<em dir="ltr"><bdi>−58</bdi><span>KB</span></em>';var m=s.match(/^(\D*)(\d+)\s+([^,]+)/);return '<em><bdi dir="ltr">'+m[2]+(m[1]?'+':'')+'</bdi><span>'+m[3]+'</span></em>'}
 function fig(src,w,h,c){return '<figure><img src="img/'+src+'.jpg" alt="" loading="lazy" width="'+w+'" height="'+h+'"><figcaption>'+c+'</figcaption></figure>'}
 function render(l){
  var t=T[l],h=document.documentElement;h.lang=l;h.dir=t.dir;
@@ -571,19 +691,20 @@ function render(l){
  o+='<div class="mnav">'+[0,1,4].map(function(i){return links[i]}).join('')+'</div>';
  o+='<header><div><div class="me"><img src="img/david.jpg" alt="David Lerner" width="320" height="320"><p>'+t.place+'<br><span class="open">'+t.open+'</span></p></div><h1>'+t.h1+'</h1><p class="lead">'+t.lead+'</p><div class="ctas"><a class="btn pri" href="#projects">'+t.exp+'</a><a class="btn sec sm" href="'+t.cvf+'" download>'+t.cv+'</a><a class="ghl" href="https://github.com/trypartylol-max" rel="noopener">GitHub</a></div></div>'+
   '<figure class="stage">'+(matchMedia('(min-width:1000px)').matches?vid('media/shaah-web.mp4','img/shaah-web.jpg',1600,1000,'SHAAH'):vid('media/shaah-phone.mp4','img/shaah-phone.jpg',804,1440,'SHAAH'))+'<figcaption class="cap">'+t.stage+'</figcaption></figure></header>';
- var nb=NB[l],titles=portfolio[l];
+ var nb=NB[l],u=updates[l],titles=portfolio[l].slice(),lessons=t.le.concat([u.lesson]);titles.splice(7,0,u.opt);
  o+='<h2 id="projects">'+titles[0]+'</h2>';
  o+='<article class="feat" id="shaah"><div><h3><img src="img/shaah-icon.png" alt="" width="68" height="68">SHAAH</h3>'+spotlight(l,t)+'</div>'+
   '<div class="live" id="live"><img src="img/shaah-today.jpg" alt="" loading="lazy" width="780" height="1480"><div class="go"><button class="btn pri" id="go">'+t.tryHere+'</button><p>'+t.hint+'</p></div>'+nb.dn.map(function(x,i){return '<i class="mk '+['sb','sa','sa','sb','sa'][i]+'" style="top:'+x[0]+'%" aria-hidden="true">'+(i+1)+'</i>'}).join('')+'</div><div class="dn"><p class="dnt">'+nb.dnT+' <small data-on="'+nb.dnO+'">'+nb.dnN+'</small></p><ol>'+nb.dn.map(function(x,i){return '<li class="'+['sb','sa','sa','sb','sa'][i]+'" style="--y:'+x[0]+'%"><b>'+x[1]+'</b><span>'+x[2]+'</span></li>'}).join('')+'</ol></div></article>';
  var en=l==='es'?'':'-en';
- o+='<section class="others" aria-labelledby="others"><h2 id="others">'+titles[1]+'</h2><div class="folds gallery">'+app('coach','coach','<div class="shot">'+vid('media/coach-clip.mp4','img/coach-clip.jpg',1028,488,'Coach')+'</div>','Coach',t.coach,t.coachC,'MediaPipe Pose, Computer vision, Voice','<a class="btn sec" href="https://trypartylol-max.github.io/coach/">'+t.openApp+'</a>')+
+ o+='<section class="others" aria-labelledby="others"><h2 id="others">'+titles[1]+'</h2><h3 class="area">'+u.product+'</h3><div class="folds gallery products">'+app('coach','coach','<div class="shot">'+vid('media/coach-clip.mp4','img/coach-clip.jpg',1028,488,'Coach')+'</div>','Coach',t.coach,u.coach,'MediaPipe Pose, Computer vision, Voice','<a class="btn sec" href="https://trypartylol-max.github.io/coach/">'+t.openApp+'</a>')+
   fold('cocina','<img src="img/apps/cocina.svg" alt="" width="56" height="56"><span><b>Cocina</b><span>'+t.coc+'</span></span>',notes('cocina-app'+en,1748,t.cocN)+'<div class="side"><div class="scr"><img src="img/cocina-super'+en+'.jpg" alt="" loading="lazy" width="804" height="1748"></div><div><h3>'+t.sup[0]+'</h3><p>'+t.sup[1]+'</p>'+chips('Google Apps Script, Siri')+'</div></div>')+
-  app('netaudit','netaudit','<div class="shot"><img src="img/netaudit-app'+en+'.jpg" alt="" loading="lazy" width="1470" height="1110"></div>','netaudit',t.net,t.netC,'Python, nmap')+
   fold('escritorio','<img src="img/apps/escritorio.svg" alt="" width="56" height="56"><span><b>Escritorio</b><span>'+t.esc+'</span></span>',notes('escritorio-app'+en,2080,t.escN)+'<div class="side"><div class="cc" aria-hidden="true"><div class="pull"></div><div class="tiles"><u></u><u></u><u class="w"></u><u class="on">₪<small>'+t.bfr[2]+'</small></u><u></u></div><div class="ask">'+t.bfr[3].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div><div><h3>'+t.bfr[0]+'</h3><p>'+t.bfr[1]+'</p>'+chips('Web app, iPhone Shortcuts, Google Calendar')+'</div></div>')+
+  '</div>'+businessCards(u)+'<h3 class="area">'+u.infra+'</h3><div class="folds gallery systems">'+
+  app('netaudit','netaudit','<div class="shot"><span class="demoTag">'+u.demo+'</span><img src="img/netaudit-app'+en+'.jpg" alt="" loading="lazy" width="1470" height="1110"></div>','netaudit',t.net,t.netC,'Python, nmap')+
   fold('homecloud','<img src="img/apps/homecloud.svg" alt="" width="56" height="56"><span><b>homecloud</b><span>'+t.cloud+'</span></span>','<div class="net"><div class="nd"><b>'+t.hc.dev[0]+'</b><span>'+t.hc.dev[1]+'</span></div><div class="ln"><span>'+t.hc.ln+'</span></div><div class="nd srv"><b>MacBook Pro 2011</b><span>'+t.hc.srv+'</span><ul>'+t.hc.app.map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')+'</ul></div><div class="ln"></div><div class="nd"><b>'+t.hc.out[0]+'</b><span>'+t.hc.out[1]+'</span></div></div><div class="tri">'+t.hc.pr.map(function(x){return '<div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('')+'</div>'+chips('Linux, Docker, Self-hosting'))+'</div></section>';
 var H=[[1038,576],[1026,480],[1026,486],[1026,534],[1020,510],[1158,426]];
  var hd=function(x){return '<span><b>'+x[0]+'</b><span>'+x[1]+'</span></span>'};
- o+='<h2 id="learn">'+t.leT+'</h2><p class="sub">'+t.leS+' <span class="choose">'+titles[7]+'</span></p><div class="mile" role="tablist" aria-labelledby="learn">'+t.le.map(function(x,i){return '<button type="button" role="tab" id="mt'+i+'" aria-controls="mp'+i+'">'+milestone(i,titles)+num(x[3])+'<i></i><small>'+x[0]+'</small><b>'+x[1]+'</b></button>'}).join('')+'</div><div class="mpan">'+t.le.map(function(x,i){return '<div class="les" role="tabpanel" id="mp'+i+'" aria-labelledby="mt'+i+'"><div><p class="mlead">'+x[2]+'</p><p>'+x[4]+'</p><p class="mfoot">'+(x[3].indexOf(',')>0?'<em>'+x[3]+'</em>':'')+(LK[i]?'<a href="'+GH+LK[i]+'" rel="noopener">'+t.proof+'</a>':'')+'</p></div><div class="mles"><b>'+t.lesson.replace(':','')+'</b><p>'+x[5]+'</p></div></div>'}).join('')+'</div>';
+ o+='<h2 id="learn">'+t.leT+'</h2><p class="sub">'+t.leS+' <span class="choose">'+titles[8]+'</span></p><div class="mile" role="tablist" aria-labelledby="learn">'+lessons.map(function(x,i){return '<button type="button" role="tab" id="mt'+i+'" aria-controls="mp'+i+'">'+milestone(i,titles)+num(x[3])+'<i></i><small>'+x[0]+'</small><b>'+x[1]+'</b></button>'}).join('')+'</div><div class="mpan">'+lessons.map(function(x,i){return '<div class="les" role="tabpanel" id="mp'+i+'" aria-labelledby="mt'+i+'"><div><p class="mlead">'+x[2]+'</p><p>'+x[4]+'</p><p class="mfoot">'+(x[3].indexOf(',')>0?'<em>'+x[3]+'</em>':'')+(LK[i]?'<a href="'+GH+LK[i]+'" rel="noopener">'+t.proof+'</a>':'')+'</p></div><div class="mles"><b>'+t.lesson.replace(':','')+'</b><p>'+x[5]+'</p></div></div>'}).join('')+'</div>';
  var pr=function(n){return n?'<a href="'+GH+'shaah/pull/'+n+'" rel="noopener">'+nb.pr+' #'+n+'</a>':''};
  var med={work:'<ol class="wstrip">'+nb.wv.map(function(x,i){return '<li><img src="img/work-'+(i+1)+'.jpg" alt="" loading="lazy" width="'+H[i][0]+'" height="'+H[i][1]+'"><p><b>'+(i+1)+'</b>'+x[0]+'<i>'+x[1]+'</i></p></li>'}).join('')+'</ol>',demo:'<div class="one"><img src="img/shaah-today.jpg" alt="" loading="lazy" width="780" height="1480"></div>'};
  o+='<h2 id="toolkit">'+t.toolT+'</h2><p class="sub">'+t.toolS+'</p>'+Object.keys(TC).map(function(c){var it=G.filter(function(g){return GT[g[0]][0]===c});return '<div class="tg" style="--c:'+TC[c][0]+'"><h3><i></i>'+TC[c][1][l]+'</h3><ul class="tgl">'+it.map(function(g){return '<li><div class="lg">'+GT[g[0]][1].map(ico).join('')+'</div><b><bdi>'+g[0]+'</bdi></b><span>'+g[1][l]+'</span>'+(g[2]?'<a href="'+(g[2][0]==='#'?g[2]:GH+g[2])+'" rel="noopener" aria-label="'+t.see+': '+g[0]+'">'+t.see+' →</a>':'')+'</li>'}).join('')+'</ul></div>'}).join('');
